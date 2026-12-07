@@ -10,7 +10,7 @@ sys.path.insert(0, str(RAIZ / "tests"))
 
 from extrator import pbi_lai, pbi_resolveu  # noqa: E402
 from extrator.dsr import decodificar  # noqa: E402
-from extrator.powerbi import Consulta, lit  # noqa: E402
+from extrator.powerbi import Consulta, lit, quadro, vazio  # noqa: E402
 
 REAIS = json.loads((RAIZ / "tests" / "fixtures" / "dsr_reais.json").read_text(encoding="utf8"))
 CFG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf8"))
@@ -83,7 +83,7 @@ class PainelFalso:
             raise RuntimeError(f"Consulta inesperada {sel}")
         v = self.r[chave]
         v = v(filtros) if callable(v) else v
-        return pd.DataFrame(v, columns=list(sel))
+        return quadro(v, list(sel))
 
 
 FM = "FatManifestacao::"
@@ -265,3 +265,16 @@ def test_html_final_pelo_caminho_power_bi(tmp_path):
     html = renderizar(tpl, {**tk_o, **tk_l, "DADOS_JSON": d, "LAI_JSON": lai, "GERADO_EM": "teste"})
     assert "{{" not in html and "Atualizado em 10/11/2026" in html
     (tmp_path / "index.html").write_text(html, encoding="utf8")
+
+
+def test_nulos_viram_none_e_nao_a_string_nan():
+    df = quadro([["a", 1], [None, 2], [float("nan"), 3]], ["x", "y"])
+    assert df["x"].tolist() == ["a", None, None] and vazio(df.iloc[1, 0]) and vazio(float("nan")) and vazio(pd.NA)
+
+
+def test_assunto_vazio_vira_nao_informado_mesmo_com_nan():
+    # simula o comportamento de pandas mais novo: o nulo chega como NaN, não como None
+    r = respostas_resolveu()
+    r[("DimAssunto.DescAssunto", FM + "Qtd Manifestações")] = [["TV", 439], [float("nan"), 10]]
+    d, *_ = pbi_resolveu.extrair(PainelFalso(r), CFG, BASE_O, hoje=pd.Timestamp(2026, 12, 7))
+    assert d["assuntos"][1] == ["Não informado", 10]

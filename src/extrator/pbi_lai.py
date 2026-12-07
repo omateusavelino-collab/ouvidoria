@@ -8,6 +8,7 @@ import pandas as pd
 
 from .common import fmt_data, norm_texto, pct
 from .lai import TODO, ORDEM_INST
+from .powerbi import vazio
 
 CAL, MED, MAN, REC, ORG, REF = ("0001_dim_calendario", "Medidas", "0010_dim_manifestacao", "0030_dim_recursos",
                                 "0050_dim_ouvidoria", "0003_data_da_carga_e_de_referencia")
@@ -16,7 +17,7 @@ FILTRO_PERIODO = ("in", "__filtro_data.Parâmetro_do_slicer Campos", ["'0150_sli
 
 def _num(x, padrao=0.0) -> float:
     try:
-        return float(x) if x is not None and not pd.isna(x) else padrao
+        return padrao if vazio(x) else float(x)
     except (TypeError, ValueError):
         return padrao
 
@@ -26,7 +27,7 @@ def _inteiro_se_possivel(x: float):
 
 
 def _percentuais(pares: list[tuple[str, float]], top: int | None = None):
-    pares = [(k, v) for k, v in pares if k and str(k).strip() and v > 0]
+    pares = [(k, v) for k, v in pares if not vazio(k) and str(k).strip() and v > 0]
     tot = sum(v for _, v in pares)
     if not tot:
         return []
@@ -45,9 +46,9 @@ def extrair(p, cfg: dict, baseline: dict, hoje=None, ano_minimo_fim: int | None 
 
     ref = p.consultar([f"max:{REF}.DatReferencia"]).iloc[0, 0]
     primeiro = p.consultar([f"min:{MAN}.DatRegistro"], BASE).iloc[0, 0]
-    if primeiro is None:
+    if vazio(primeiro):
         raise RuntimeError("o órgão não tem pedidos no Painel LAI")
-    data_ref = min(pd.Timestamp(ref), pd.Timestamp(hoje or pd.Timestamp.now()).normalize()) if ref is not None \
+    data_ref = min(pd.Timestamp(ref), pd.Timestamp(hoje or pd.Timestamp.now()).normalize()) if not vazio(ref) \
         else pd.Timestamp(hoje or pd.Timestamp.now()).normalize()
     ano_fim = max(int(data_ref.year), int(ano_minimo_fim or 0))
     anos = list(range(int(ex["ano_inicial"]), ano_fim + 1))
@@ -56,8 +57,8 @@ def extrair(p, cfg: dict, baseline: dict, hoje=None, ano_minimo_fim: int | None 
         """Consulta agrupada por ano (+ dimensões); devolve DataFrame com 'ano' inteiro."""
         sel = [f"{CAL}.NumAno", *dims, *medidas]
         df = p.consultar(sel, filtros)
-        df = df[df.iloc[:, 0].notna()].copy()
-        df.iloc[:, 0] = df.iloc[:, 0].astype(int)
+        df = df[df.iloc[:, 0].map(lambda x: not vazio(x))].copy()
+        df[df.columns[0]] = df.iloc[:, 0].astype(int)
         return df
 
     def tentar(nome, fn, estatico):
@@ -110,7 +111,7 @@ def extrair(p, cfg: dict, baseline: dict, hoje=None, ano_minimo_fim: int | None 
         m = f"{MED}::pedidos_qtd_com_recursos_respondidos"
         df = p.consultar([f"{CAL}.NumAno", f"{REC}.DescInstanciaRecurso", f"{REC}.DescCategoriaDecisao", m], BASE)
         for a, inst, cat, v in df.itertuples(index=False):
-            if a is not None:
+            if not vazio(a):
                 grupos["inst"].setdefault(str(int(a)), []).append((inst, cat, _num(v)))
         r = p.consultar([f"{REC}.DescInstanciaRecurso", f"{REC}.DescCategoriaDecisao", m], BASE)
         grupos["inst"][TODO] = [(i, c, _num(v)) for i, c, v in r.itertuples(index=False)]
@@ -145,7 +146,7 @@ def extrair(p, cfg: dict, baseline: dict, hoje=None, ano_minimo_fim: int | None 
         if ano in grupos["inst"]:
             por = {}
             for inst, cat, v in grupos["inst"][ano]:
-                por.setdefault(inst, {})[norm_texto(cat or "")] = por.get(inst, {}).get(norm_texto(cat or ""), 0) + v
+                por.setdefault(inst, {})[norm_texto("" if vazio(cat) else cat)] = por.get(inst, {}).get(norm_texto("" if vazio(cat) else cat), 0) + v
             linhas = []
             for inst, c in por.items():
                 tot = sum(c.values())

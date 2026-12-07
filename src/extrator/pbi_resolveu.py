@@ -7,6 +7,7 @@ import re
 import pandas as pd
 
 from .common import MESES, norm, norm_texto, pct
+from .powerbi import vazio
 from .ouvidoria import (FAIXAS, GENERO_ESTILO, NIVEIS_SAT, SITUACAO_ESTILO, TIPOS_ESTILO, faixa_para_grupo,
                         montar_tokens, _nota_satisfacao)
 
@@ -17,7 +18,7 @@ NAO_INFO = re.compile(r"^(|-|nao informad\w*|nao declarad\w*|sem informacao)$")
 
 def _num(x, padrao=0.0) -> float:
     try:
-        return float(x) if x is not None and not pd.isna(x) else padrao
+        return padrao if vazio(x) else float(x)
     except (TypeError, ValueError):
         return padrao
 
@@ -31,7 +32,7 @@ def _contagem(df: pd.DataFrame, rotulo_vazio: str | None = None) -> list[tuple[s
     out = []
     for r in df.itertuples(index=False):
         k, v = r[0], _num(r[1])
-        if k is None or str(k).strip() == "":
+        if vazio(k) or str(k).strip() == "":
             if rotulo_vazio is None:
                 continue
             k = rotulo_vazio
@@ -70,7 +71,7 @@ def extrair(p, cfg: dict, baseline: dict, hoje=None):
             return None
 
     dmax = _escalar(p, "max:FatManifestacao.DatRegistro", F)
-    if dmax is None:
+    if vazio(dmax):
         raise RuntimeError("o órgão não tem manifestações no Power BI")
     data_ref = min(pd.Timestamp(dmax), pd.Timestamp(hoje or pd.Timestamp.now()).normalize())
     ano = int(data_ref.year)
@@ -112,7 +113,7 @@ def extrair(p, cfg: dict, baseline: dict, hoje=None):
     # ---- mensal --------------------------------------------------------------------------
     def mensal():
         df = p.consultar(["Calendario.MesNum", FM + "Qtd Manifestações"], F + [("in", "Calendario.Ano", [ano])])
-        por = {int(a): int(_num(b)) for a, b in df.itertuples(index=False) if a is not None}
+        por = {int(a): int(_num(b)) for a, b in df.itertuples(index=False) if not vazio(a)}
         mes_fim = int(data_ref.month)
         vals = [por.get(m, 0) for m in range(1, mes_fim + 1)]
         labels = [MESES[m - 1] for m in range(1, mes_fim + 1)]
@@ -126,7 +127,7 @@ def extrair(p, cfg: dict, baseline: dict, hoje=None):
     # ---- anual: tempo médio e resolutividade ------------------------------------------------
     def anual():
         df = p.consultar(["Calendario.Ano", FM + "Tempo Médio (dias)", FM + "%Resolutividade Ouvidoria SIM"], F)
-        m = {int(a): (_num(t), _num(rs)) for a, t, rs in df.itertuples(index=False) if a is not None}
+        m = {int(a): (_num(t), _num(rs)) for a, t, rs in df.itertuples(index=False) if not vazio(a)}
         anos = list(range(ano_ini, ano + 1))
         return ([str(y) for y in anos], [round(m.get(y, (0, 0))[0], 1) for y in anos],
                 [round(100 * m.get(y, (0, 0))[1], 2) for y in anos])
@@ -161,7 +162,7 @@ def extrair(p, cfg: dict, baseline: dict, hoje=None):
         notas = {}
         for rot, v in df.itertuples(index=False):
             n = _nota_satisfacao(pd.Series([rot])).iloc[0]
-            if n is not None and not pd.isna(n) and _num(v) > 0:
+            if not vazio(n) and _num(v) > 0:
                 notas[int(n)] = notas.get(int(n), 0) + int(_num(v))
         n = sum(notas.values())
         if not n:

@@ -111,6 +111,22 @@ class Consulta:
             "ExecutionMetricsKind": 1}}
 
 
+def vazio(x) -> bool:
+    """None, NaN, NaT ou pd.NA (o pandas troca None por NaN conforme a versão)."""
+    try:
+        return x is None or bool(pd.isna(x))
+    except (TypeError, ValueError):
+        return False
+
+
+def quadro(linhas: list[list], colunas: list[str]) -> pd.DataFrame:
+    """DataFrame de objetos, com nulos sempre como None (independe da versão do pandas)."""
+    n = max((len(l) for l in linhas), default=len(colunas))
+    cols = (list(colunas) + [f"col{i}" for i in range(len(colunas), n)])[:n]
+    df = pd.DataFrame(linhas, columns=cols, dtype=object) if linhas else pd.DataFrame(columns=colunas, dtype=object)
+    return df.astype(object).where(df.notna(), None)
+
+
 # --------------------------------------------------------------------------- cliente
 class PainelPublico:
     def __init__(self, slug: str, base: str = BASE_CENTRAL, sessao: requests.Session | None = None, timeout: int = 90):
@@ -198,5 +214,4 @@ class PainelPublico:
                 "error" in json.dumps(data["dsr"])[:200].lower():
             raise PowerBIErro(f"consulta {selecionar}: {json.dumps(data['dsr'], ensure_ascii=False)[:300]}")
         _, linhas = decodificar(data)
-        return pd.DataFrame(linhas, columns=selecionar[: max((len(l) for l in linhas), default=len(selecionar))]) \
-            if linhas else pd.DataFrame(columns=selecionar)
+        return quadro(linhas, selecionar)
