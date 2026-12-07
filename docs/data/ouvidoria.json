@@ -1,0 +1,715 @@
+{
+ "total": 786,
+ "situacao": [
+  {
+   "l": "Respondidas",
+   "v": 742,
+   "c": "#16804a",
+   "i": "fa-reply"
+  },
+  {
+   "l": "Arquivadas",
+   "v": 0,
+   "c": "#5d6b7a",
+   "i": "fa-box-archive"
+  },
+  {
+   "l": "Em tratamento",
+   "v": 1,
+   "c": "#d98a0b",
+   "i": "fa-hourglass-half"
+  },
+  {
+   "l": "Outras situações",
+   "v": 43,
+   "c": "#8a94a3",
+   "i": "fa-ellipsis"
+  }
+ ],
+ "mensal": {
+  "meses": [
+   "Jan",
+   "Fev",
+   "Mar",
+   "Abr",
+   "Mai",
+   "Jun",
+   "Jul",
+   "Ago",
+   "Set",
+   "Out",
+   "Nov"
+  ],
+  "v": [
+   95,
+   94,
+   79,
+   58,
+   66,
+   90,
+   75,
+   53,
+   51,
+   61,
+   64
+  ]
+ },
+ "anos": [
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026"
+ ],
+ "tempo": [
+  19.6,
+  12.3,
+  14.3,
+  13.7,
+  15.6,
+  17.9,
+  18.8
+ ],
+ "resol": [
+  0.0,
+  52.88,
+  50.55,
+  58.82,
+  66.23,
+  46.51,
+  63.49
+ ],
+ "tipos": [
+  {
+   "k": "sol",
+   "l": "Solicitação",
+   "v": 321,
+   "c": "#1351B4",
+   "i": "fa-hand"
+  },
+  {
+   "k": "den",
+   "l": "Denúncia",
+   "v": 151,
+   "c": "#dc2626",
+   "i": "fa-triangle-exclamation"
+  },
+  {
+   "k": "comu",
+   "l": "Comunicação",
+   "v": 134,
+   "c": "#475569",
+   "i": "fa-circle-question"
+  },
+  {
+   "k": "rec",
+   "l": "Reclamação",
+   "v": 121,
+   "c": "#d98a0b",
+   "i": "fa-face-frown"
+  },
+  {
+   "k": "elo",
+   "l": "Elogio",
+   "v": 36,
+   "c": "#16804a",
+   "i": "fa-thumbs-up"
+  },
+  {
+   "k": "sug",
+   "l": "Sugestão",
+   "v": 23,
+   "c": "#7439b8",
+   "i": "fa-lightbulb"
+  },
+  {
+   "k": "sim",
+   "l": "Simplifique",
+   "v": 0,
+   "c": "#0b6f85",
+   "i": "fa-wand-magic-sparkles"
+  }
+ ],
+ "assuntos": [
+  [
+   "TV Radiodifusão e outras mídias",
+   479
+  ],
+  [
+   "Gestão de Pessoas",
+   97
+  ],
+  [
+   "Telecomunicações",
+   77
+  ],
+  [
+   "Atendimento ao público",
+   52
+  ],
+  [
+   "Tecnologia da Informação e Sistemas",
+   42
+  ],
+  [
+   "Conduta ética e irregularidades de servidores",
+   15
+  ],
+  [
+   "Assédio moral",
+   6
+  ],
+  [
+   "Correios",
+   3
+  ],
+  [
+   "Gestão Pública",
+   3
+  ],
+  [
+   "Compras públicas",
+   2
+  ],
+  [
+   "Denúncia Crime",
+   2
+  ],
+  [
+   "Racismo e Discriminação",
+   2
+  ],
+  [
+   "Assédio sexual",
+   1
+  ],
+  [
+   "Ciência, tecnologia e inovação",
+   1
+  ],
+  [
+   "Inclusão Digital",
+   1
+  ],
+  [
+   "Meteorologia",
+   1
+  ],
+  [
+   "Prêmios e Apostas",
+   1
+  ],
+  [
+   "Transparência e acesso à informação",
+   1
+  ]
+ ],
+ "subassuntos": [
+  [
+   "Denúncia de irregularidades relativas a rádio e TV",
+   209
+  ],
+  [
+   "Aposentadorias e Pensões",
+   61
+  ],
+  [
+   "Canais de TV",
+   59
+  ],
+  [
+   "Ausência de competência",
+   51
+  ],
+  [
+   "Assuntos relacionados a outorgas de Rádios e TVs",
+   45
+  ],
+  [
+   "Inclusão digital",
+   38
+  ],
+  [
+   "Andamento de processos",
+   30
+  ],
+  [
+   "Incompreensível",
+   29
+  ],
+  [
+   "SEI pesquisa pública",
+   23
+  ],
+  [
+   "Rádio Comunitária",
+   22
+  ],
+  [
+   "Sinal de TV",
+   16
+  ],
+  [
+   "TV digital",
+   16
+  ],
+  [
+   "Servidores",
+   14
+  ],
+  [
+   "Colaboradores",
+   11
+  ],
+  [
+   "Solicitar Computadores Recondicionados",
+   11
+  ],
+  [
+   "Digitaliza Brasil",
+   10
+  ],
+  [
+   "SOUGOV.BR",
+   10
+  ],
+  [
+   "Comportamento inapropriado",
+   8
+  ],
+  [
+   "Rádio Comercial",
+   7
+  ],
+  [
+   "Conectividade",
+   6
+  ],
+  [
+   "Imposto de Renda",
+   6
+  ],
+  [
+   "Internet",
+   6
+  ],
+  [
+   "SEI usuário externo",
+   6
+  ],
+  [
+   "Contracheque",
+   5
+  ],
+  [
+   "Edital de concorrência",
+   5
+  ],
+  [
+   "FUNTTEL/FISTEL/FUST",
+   5
+  ],
+  [
+   "Insuficiência de elementos",
+   5
+  ],
+  [
+   "Vertical - entre pessoas com relação de subordinação",
+   5
+  ],
+  [
+   "Benefícios",
+   4
+  ],
+  [
+   "Dificuldade de acesso a rede/sistema",
+   4
+  ],
+  [
+   "Mídias Sociais",
+   4
+  ],
+  [
+   "Programa Brasil Antenado",
+   4
+  ],
+  [
+   "5G",
+   3
+  ],
+  [
+   "A voz do Brasil",
+   3
+  ],
+  [
+   "Colaboradores terceirizados",
+   3
+  ],
+  [
+   "Fichas financeiras",
+   3
+  ],
+  [
+   "Manifestar interesse em executar um serviço de radiodifusão",
+   3
+  ],
+  [
+   "Rádio Educativa",
+   3
+  ],
+  [
+   "Acesso a processo",
+   2
+  ],
+  [
+   "Efetivos",
+   2
+  ],
+  [
+   "Retransmissão TV/RTV",
+   2
+  ],
+  [
+   "SEI - Sistema Eletrônico de Informações",
+   1
+  ],
+  [
+   "Acumulação ilegal de cargo",
+   1
+  ],
+  [
+   "Aumento de Potência",
+   1
+  ],
+  [
+   "Campanhas publicitárias",
+   1
+  ],
+  [
+   "Concursos",
+   1
+  ],
+  [
+   "Conduta imprópria nas relações de trabalho",
+   1
+  ],
+  [
+   "Contratos",
+   1
+  ],
+  [
+   "Declarações",
+   1
+  ],
+  [
+   "Demanda de outro orgão",
+   1
+  ],
+  [
+   "Denúncia de irregularidades",
+   1
+  ],
+  [
+   "Encomendas",
+   1
+  ],
+  [
+   "Estrutura do órgão",
+   1
+  ],
+  [
+   "Fala.BR",
+   1
+  ],
+  [
+   "GESAC",
+   1
+  ],
+  [
+   "Nomeação/Recondução",
+   1
+  ],
+  [
+   "Pedido de agenda",
+   1
+  ],
+  [
+   "Pensão",
+   1
+  ],
+  [
+   "Plataformas Digitais",
+   1
+  ],
+  [
+   "Protocolo digital",
+   1
+  ],
+  [
+   "Selo postal",
+   1
+  ],
+  [
+   "Sites",
+   1
+  ],
+  [
+   "Solicitar alteração técnica de estação transmissora de RADCOM",
+   1
+  ],
+  [
+   "Solicitar transferência da autorização de execução de um serviço ancilar da radiodifusão (RTV ou RTR)",
+   1
+  ],
+  [
+   "Telefonia móvel",
+   1
+  ],
+  [
+   "WI-FI",
+   1
+  ]
+ ],
+ "satisfacao": {
+  "media": 71.03,
+  "respostas": 63,
+  "niveis": [
+   {
+    "l": "Muito satisfeito",
+    "p": 47.62,
+    "c": "#16804a",
+    "i": "fa-face-grin-beam"
+   },
+   {
+    "l": "Satisfeito",
+    "p": 23.81,
+    "c": "#5bb06a",
+    "i": "fa-face-smile"
+   },
+   {
+    "l": "Regular",
+    "p": 7.94,
+    "c": "#d9a50b",
+    "i": "fa-face-meh"
+   },
+   {
+    "l": "Insatisfeito",
+    "p": 6.35,
+    "c": "#e8763d",
+    "i": "fa-face-frown"
+   },
+   {
+    "l": "Muito insatisfeito",
+    "p": 14.29,
+    "c": "#dc2626",
+    "i": "fa-face-angry"
+   }
+  ]
+ },
+ "pf": {
+  "total": 475,
+  "idade": {
+   "n": 24,
+   "d": [
+    [
+     "0–19 anos",
+     0
+    ],
+    [
+     "20–39 anos",
+     12
+    ],
+    [
+     "40–59 anos",
+     9
+    ],
+    [
+     "60–79 anos",
+     3
+    ],
+    [
+     "80 anos ou mais",
+     0
+    ]
+   ]
+  },
+  "genero": {
+   "n": 175,
+   "d": [
+    [
+     "Masculino",
+     146,
+     "#1f5f86",
+     "fa-person"
+    ],
+    [
+     "Feminino",
+     28,
+     "#2e9b8f",
+     "fa-person-dress"
+    ],
+    [
+     "Outro",
+     1,
+     "#7439b8",
+     "fa-user"
+    ]
+   ]
+  },
+  "uf": {
+   "n": 786,
+   "d": {
+    "NI": 652,
+    "SP": 23,
+    "CE": 15,
+    "MG": 14,
+    "PE": 11,
+    "DF": 9,
+    "ES": 9,
+    "PB": 9,
+    "RS": 9,
+    "BA": 8,
+    "RJ": 7,
+    "MA": 5,
+    "PR": 5,
+    "RN": 3,
+    "GO": 2,
+    "MT": 2,
+    "AL": 1,
+    "RO": 1,
+    "SC": 1
+   }
+  },
+  "raca": {
+   "n": 125,
+   "d": [
+    [
+     "Branca",
+     82
+    ],
+    [
+     "Parda",
+     36
+    ],
+    [
+     "Preta",
+     5
+    ],
+    [
+     "Indígena",
+     2
+    ]
+   ]
+  },
+  "escolaridade": {
+   "n": 65,
+   "d": [
+    [
+     "Ensino Superior",
+     20
+    ],
+    [
+     "Ensino Médio",
+     18
+    ],
+    [
+     "Pós-graduação",
+     13
+    ],
+    [
+     "Ensino Fundamental",
+     6
+    ],
+    [
+     "Mestrado/Doutorado",
+     5
+    ],
+    [
+     "Sem instrução formal",
+     3
+    ]
+   ]
+  },
+  "profissao": {
+   "n": 65,
+   "d": [
+    [
+     "Outra",
+     15
+    ],
+    [
+     "Profissional liberal/autônomo",
+     10
+    ],
+    [
+     "Professor",
+     7
+    ],
+    [
+     "Servidor público federal",
+     6
+    ],
+    [
+     "Empregado - setor privado",
+     5
+    ],
+    [
+     "Estudante",
+     5
+    ],
+    [
+     "Jornalista",
+     5
+    ],
+    [
+     "Não informado",
+     5
+    ],
+    [
+     "Pesquisador",
+     3
+    ],
+    [
+     "Empresário/empreendedor",
+     2
+    ],
+    [
+     "Servidor público estadual",
+     1
+    ],
+    [
+     "Servidor público municipal",
+     1
+    ]
+   ]
+  }
+ },
+ "pj": {
+  "tipo": {
+   "n": 3,
+   "d": [
+    [
+     "Órgão público municipal",
+     1
+    ],
+    [
+     "Veículo de comunicação",
+     1
+    ],
+    [
+     "Outro",
+     1
+    ]
+   ]
+  },
+  "uf": {
+   "n": 2,
+   "d": {
+    "MG": 1,
+    "RS": 1
+   }
+  }
+ }
+}
