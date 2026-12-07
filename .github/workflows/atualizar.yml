@@ -1,4 +1,4 @@
-name: Atualizar painel Ouvidoria/LAI
+name: Atualizar dados do painel Ouvidoria/LAI
 
 on:
   schedule:
@@ -6,18 +6,18 @@ on:
   workflow_dispatch:           # botão "Run workflow"
   push:
     branches: [main]
-    paths: ["src/**", "templates/**", "config.yaml", "data/baseline_*.json", ".github/workflows/atualizar.yml"]
+    paths: ["src/**", "config.yaml", "baseline/**", ".github/workflows/atualizar.yml"]
+
+permissions:
+  contents: write              # só para gravar dados/*.json no repositório
 
 concurrency:
-  group: pages
+  group: atualizar-dados
   cancel-in-progress: false
 
 jobs:
-  # ---------------------------------------------------------------- 1) gera o painel e publica o artefato
-  build:
+  atualizar:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write          # salvar docs/data/*.json no repositório
     steps:
       - uses: actions/checkout@v4
 
@@ -37,37 +37,17 @@ jobs:
         env:
           PYTHONPATH: src
 
-      - name: Extrair dados da CGU e gerar o painel
+      - name: Extrair da CGU e gravar dados/*.json
         run: python -m extrator
         env:
           PYTHONPATH: src
 
-      - name: Guardar os dados no repositório
+      - name: Guardar os JSON no repositório
         run: |
           git config user.name  "painel-bot"
           git config user.email "painel-bot@users.noreply.github.com"
-          git add docs
+          git add dados
           if ! git diff --staged --quiet; then
             git commit -m "dados: atualização automática $(date -u +%F)"
             git push
           fi
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-
-  # ---------------------------------------------------------------- 2) publica no GitHub Pages
-  # Job separado: se o GitHub falhar aqui, use "Re-run failed jobs" e só este job roda de novo,
-  # reaproveitando o artefato já gerado (sem refazer a extração).
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v4
