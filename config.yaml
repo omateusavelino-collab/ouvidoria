@@ -10,6 +10,19 @@ exibicao:
   top_assuntos_lai: 5
   top_decisoes_lai: 7
 
+# Fonte principal: lê o Power BI da Central de Painéis (mesmos números que o painel mostra).
+#   auto     = tenta o Power BI; se falhar, usa os dados abertos
+#   powerbi  = só Power BI (falha se não conseguir)
+#   abertos  = só dados abertos (Fala.BR)
+powerbi:
+  usar: auto
+  resolveu:
+    slug: resolveu
+    # mesmos filtros de página que o painel aplica por padrão (slicers 'Ouvidoria com adesão ativa' / 'Ouvidoria ativa')
+    filtros_pagina: { FlagAdesaoAtiva: "Sim", DescIndOuvidoriativa: "Sim" }
+  lai:
+    slug: lai
+
 fontes:
   ouvidoria:                 # Fala.BR · Manifestações de Ouvidoria (zip mensal)
     pagina: "https://www.gov.br/cgu/pt-br/acesso-a-informacao/dados-abertos/arquivos/ouvidoria"

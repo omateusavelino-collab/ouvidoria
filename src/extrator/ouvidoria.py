@@ -268,13 +268,9 @@ def calcular(df: pd.DataFrame, cfg: dict, baseline: dict, hoje=None):
         cont = {r: 0 for *_, r in FAIXAS}
         n = 0
         for x in _valido(base_pf[c_fx]):
-            m = re.search(r"\d+", x)
-            if not m:
-                continue
-            ini = int(m.group())
-            for lo, hi, rot in FAIXAS:
-                if lo <= ini <= hi:
-                    cont[rot] += 1; n += 1; break
+            g = faixa_para_grupo(x)
+            if g:
+                cont[g] += 1; n += 1
         pf["idade"] = {"n": n, "d": [[r, cont[r]] for *_, r in FAIXAS]}
     c_gen = _c(base_pf, "genero")
     if c_gen:
@@ -320,29 +316,57 @@ def calcular(df: pd.DataFrame, cfg: dict, baseline: dict, hoje=None):
     else:
         nota_prazo = (f"{fora_resp} manifestações respondidas e {fora_trat} em tratamento estão fora do prazo.")
 
-    sat = d["satisfacao"]
+    x = dict(enc=enc, fora_resp=fora_resp, fora_trat=fora_trat, pct_resp=pct_resp, pct_trat=pct_trat,
+             data_ref=data_ref, parcial=parcial, ano=ano, ano_ini=ano_ini)
+    return d, montar_tokens(d, x), avisos, estaticos
+
+
+def _milhar(n) -> str:
+    return f"{int(n):,}".replace(",", ".")
+
+
+def _inteiro(v) -> str:  # 100.0 -> "100"
+    return str(int(v)) if float(v).is_integer() else fmt_br(v, 1)
+
+
+def montar_tokens(d: dict, x: dict) -> dict:
+    """Marcadores do template a partir do objeto DADOS final e de `x` (dados que não ficam em DADOS)."""
+    total = d["total"]
+    n_resp, n_arq, n_trat = (d["situacao"][k]["v"] for k in range(3))
+    tempo_atual = d["tempo"][-1] if d["tempo"] else 0
     resol_sim = d["resol"][-1] if d.get("resol") else 0
-    tempo_atual = tempo[-1] if tempo else 0
-
-    def inteiro(x):  # 100.0 -> "100"
-        return str(int(x)) if float(x).is_integer() else fmt_br(x, 1)
-
-    tokens = {
-        "TOTAL": f"{total:,}".replace(",", "."),
-        "RESPONDIDAS": f"{n_resp:,}".replace(",", "."), "ARQUIVADAS": f"{n_arq:,}".replace(",", "."),
-        "EM_TRAT": f"{n_trat:,}".replace(",", "."),
-        "ENCAM": f"{enc:,}".replace(",", "."), "ENCAM_PCT": fmt_br(pct(enc, total, 1), 1),
+    sat = d["satisfacao"]
+    data_ref, ano = x["data_ref"], x["ano"]
+    mes_fim = int(data_ref.month)
+    if x["fora_resp"] == 0 and x["fora_trat"] == 0:
+        nota_prazo = "Nenhuma manifestação respondida ou em tratamento está fora do prazo."
+    else:
+        nota_prazo = f"{x['fora_resp']} manifestações respondidas e {x['fora_trat']} em tratamento estão fora do prazo."
+    return {
+        "TOTAL": _milhar(total), "RESPONDIDAS": _milhar(n_resp), "ARQUIVADAS": _milhar(n_arq), "EM_TRAT": _milhar(n_trat),
+        "ENCAM": _milhar(x["enc"]), "ENCAM_PCT": fmt_br(pct(x["enc"], total, 1), 1),
         "TEMPO_ATUAL": fmt_br(tempo_atual, 1),
-        "PRAZO_RESP_PCT": inteiro(pct_resp), "PRAZO_RESP_PCT_N": f"{pct_resp:g}",
-        "PRAZO_RESP_FORA": inteiro(round(100 - pct_resp, 1)),
-        "PRAZO_TRAT_PCT": inteiro(pct_trat), "PRAZO_TRAT_PCT_N": f"{pct_trat:g}",
+        "PRAZO_RESP_PCT": _inteiro(x["pct_resp"]), "PRAZO_RESP_PCT_N": f"{x['pct_resp']:g}",
+        "PRAZO_RESP_FORA": _inteiro(round(100 - x["pct_resp"], 1)),
+        "PRAZO_TRAT_PCT": _inteiro(x["pct_trat"]), "PRAZO_TRAT_PCT_N": f"{x['pct_trat']:g}",
         "PRAZO_NOTA": nota_prazo,
         "SAT_MEDIA": fmt_br(sat["media"], 2), "SAT_N": str(sat["respostas"]),
-        "RESOL_SIM": inteiro(round(resol_sim, 1)), "RESOL_NAO": inteiro(round(100 - resol_sim, 1)),
-        "ANO_INI": str(ano_ini), "ANO_FIM": str(ano),
+        "RESOL_SIM": _inteiro(round(resol_sim, 1)), "RESOL_NAO": _inteiro(round(100 - resol_sim, 1)),
+        "ANO_INI": str(x["ano_ini"]), "ANO_FIM": str(ano),
         "D_RES": fmt_data(data_ref), "D_RES_CURTA": fmt_data(data_ref, True),
-        "MES_FIM_ABREV": MESES[mes_fim - 1].lower(),
-        "MES_FIM_SIT": f"parcial (até {fmt_data(data_ref, True)})" if parcial else "completo", "MES_FIM_NOME": MESES_NOME[mes_fim - 1],
-        "SOMA_MENSAL": f"{sum(vals):,}".replace(",", "."),
+        "MES_FIM_ABREV": MESES[mes_fim - 1].lower(), "MES_FIM_NOME": MESES_NOME[mes_fim - 1],
+        "MES_FIM_SIT": f"parcial (até {fmt_data(data_ref, True)})" if x["parcial"] else "completo",
+        "SOMA_MENSAL": _milhar(sum(d["mensal"]["v"])),
     }
-    return d, tokens, avisos, estaticos
+
+
+def faixa_para_grupo(rotulo: str) -> str | None:
+    """'20 a 29 anos' / '20-39 anos' / 'Até 19 anos' / '80+' -> rótulo do HTML ('20–39 anos', ...)."""
+    m = re.search(r"\d+", rotulo or "")
+    if not m:
+        return None
+    ini = int(m.group())
+    for lo, hi, rot in FAIXAS:
+        if lo <= ini <= hi:
+            return rot
+    return None

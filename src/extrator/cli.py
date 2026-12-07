@@ -14,6 +14,8 @@ import yaml
 
 from . import lai as lai_mod
 from . import ouvidoria as ouv_mod
+from . import pbi_lai, pbi_resolveu
+from .powerbi import PainelPublico
 from .common import csvs_do_zip, ler_csv_filtrado, norm_texto
 from .render import renderizar
 
@@ -81,6 +83,7 @@ def resumo_diagnostico(ouv: pd.DataFrame) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default=str(RAIZ / "config.yaml"))
+    ap.add_argument("--fonte", choices=["auto", "powerbi", "abertos"], help="sobrescreve powerbi.usar do config.yaml")
     ap.add_argument("--entrada", help="pasta com ouvidoria*.csv|zip, pedidos*.csv|zip, recursos*.csv|zip (modo offline)")
     ap.add_argument("--saida", default=str(RAIZ / "docs"))
     ap.add_argument("--cache", default=str(RAIZ / ".cache"))
@@ -90,16 +93,44 @@ def main(argv=None) -> int:
     saida = pathlib.Path(a.saida)
     (saida / "data").mkdir(parents=True, exist_ok=True)
 
-    ouv, ped, rec = (coletar_local(pathlib.Path(a.entrada), cfg) if a.entrada
-                     else coletar_online(cfg, pathlib.Path(a.cache)))
-    if ouv.empty or ped.empty:
-        print("ERRO: nenhuma linha do órgão encontrada. Confira orgao.regex no config.yaml.", file=sys.stderr)
-        return 2
-
     base_o = json.loads((RAIZ / "data" / "baseline_ouvidoria.json").read_text(encoding="utf8"))
     base_l = json.loads((RAIZ / "data" / "baseline_lai.json").read_text(encoding="utf8"))
-    dados, tk_o, av_o, est_o = ouv_mod.calcular(ouv, cfg, base_o)
-    lai, tk_l, av_l, est_l = lai_mod.calcular(ped, rec, cfg, base_l, ano_minimo_fim=int(tk_o['ANO_FIM']))
+    fonte = a.fonte or ("abertos" if a.entrada else cfg.get("powerbi", {}).get("usar", "auto"))
+
+    res_o = res_l = None
+    origem = {}
+    notas = []
+    if fonte in ("auto", "powerbi"):
+        for nome in ("resolveu", "lai"):
+            try:
+                print(f"Power BI · {nome}: conectando…")
+                painel = PainelPublico(cfg["powerbi"][nome]["slug"]).conectar()
+                if nome == "resolveu":
+                    res_o = pbi_resolveu.extrair(painel, cfg, base_o)
+                else:
+                    ano_o = int(res_o[1]["ANO_FIM"]) if res_o else None
+                    res_l = pbi_lai.extrair(painel, cfg, base_l, ano_minimo_fim=ano_o)
+                origem[nome] = "powerbi"
+            except Exception as e:  # noqa: BLE001
+                msg = f"Power BI · {nome} indisponível: {str(e)[:300]}"
+                print("AVISO:", msg, file=sys.stderr)
+                notas.append(msg)
+                if fonte == "powerbi":
+                    raise
+    ouv = ped = rec = pd.DataFrame()
+    if res_o is None or res_l is None:
+        print("Dados abertos: baixando/lendo…")
+        ouv, ped, rec = (coletar_local(pathlib.Path(a.entrada), cfg) if a.entrada
+                         else coletar_online(cfg, pathlib.Path(a.cache)))
+        if ouv.empty or ped.empty:
+            print("ERRO: nenhuma linha do órgão encontrada. Confira orgao.regex no config.yaml.", file=sys.stderr)
+            return 2
+        if res_o is None:
+            res_o = ouv_mod.calcular(ouv, cfg, base_o); origem["resolveu"] = "dados abertos"
+        if res_l is None:
+            res_l = lai_mod.calcular(ped, rec, cfg, base_l, ano_minimo_fim=int(res_o[1]["ANO_FIM"])); origem["lai"] = "dados abertos"
+    dados, tk_o, av_o, est_o = res_o
+    lai, tk_l, av_l, est_l = res_l
 
     agora = datetime.now(zoneinfo.ZoneInfo("America/Sao_Paulo"))
     tokens = {**tk_o, **tk_l, "DADOS_JSON": dados, "LAI_JSON": lai, "GERADO_EM": agora.strftime("%d/%m/%Y %H:%M")}
@@ -107,8 +138,8 @@ def main(argv=None) -> int:
     (saida / "index.html").write_text(renderizar(tpl, tokens), encoding="utf8")
 
     meta = {"gerado_em": agora.isoformat(), "data_referencia_ouvidoria": tk_o["D_RES"], "data_referencia_lai": tk_l["D_LAI"],
-            "linhas": {"ouvidoria": len(ouv), "pedidos": len(ped), "recursos": len(rec)},
-            "secoes_estaticas_da_baseline": sorted(set(est_o + est_l)), "avisos": av_o + av_l}
+            "fonte": origem, "linhas": {"ouvidoria": len(ouv), "pedidos": len(ped), "recursos": len(rec)},
+            "secoes_estaticas_da_baseline": sorted(set(est_o + est_l)), "avisos": notas + av_o + av_l}
     (saida / "data" / "ouvidoria.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf8")
     (saida / "data" / "lai.json").write_text(json.dumps(lai, ensure_ascii=False, indent=1), encoding="utf8")
     (saida / "data" / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf8")
@@ -118,7 +149,9 @@ def main(argv=None) -> int:
           f"- LAI até **{tk_l['D_LAI']}** · {lai[tk_o['ANO_FIM']]['rec']} pedidos em {tk_o['ANO_FIM']}", ""]
     if meta["avisos"]:
         md += ["### Avisos", *[f"- {x}" for x in meta["avisos"]], ""]
-    md.append(resumo_diagnostico(ouv))
+    md.insert(2, f"- Fonte: Resolveu? = **{origem['resolveu']}** · LAI = **{origem['lai']}**")
+    if not ouv.empty:
+        md.append(resumo_diagnostico(ouv))
     texto = "\n".join(md)
     print(texto)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
