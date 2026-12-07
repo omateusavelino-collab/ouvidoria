@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# Configuração do extrator — Painéis Ouvidoria / LAI (CGU) filtrados para o MCom
+# ---------------------------------------------------------------------------
+orgao:
+  # Regex aplicada ao nome do órgão já normalizado (minúsculo, sem acento).
+  regex: "ministerio das comunicacoes|\\bmcom\\b"
+
+exibicao:
+  ano_inicial: 2020          # primeiro ano exibido nos gráficos anuais
+  top_assuntos_lai: 5
+  top_decisoes_lai: 7
+
+fontes:
+  ouvidoria:                 # Fala.BR · Manifestações de Ouvidoria (zip mensal)
+    pagina: "https://www.gov.br/cgu/pt-br/acesso-a-informacao/dados-abertos/arquivos/ouvidoria"
+    url: ""                  # se preenchido, ignora a descoberta automática do .zip
+  lai:                       # Fala.BR · Dados Abertos LAI (arquivos anuais, atualização diária)
+    pagina: "https://falabr.cgu.gov.br/web/dadosabertoslai"
+    baixar_desde: 2012
+    pedidos_url: "https://dadosabertos-download.cgu.gov.br/FalaBR/Arquivos_FalaBR/Pedidos_csv_{ano}.zip"
+    recursos_url: "https://dadosabertos-download.cgu.gov.br/FalaBR/Arquivos_FalaBR/Recursos_Reclamacoes_csv_{ano}.zip"
+    pesquisa_satisfacao_url: ""   # opcional (CSV/zip com nota 1–5 por pedido); vazio = mantém valores da baseline
+
+# Como interpretar os textos da coluna "Situação" (comparação por substring, já normalizada)
+ouvidoria:
+  situacao:
+    respondidas:   ["respondid", "conclu"]
+    arquivadas:    ["arquiv"]
+    em_tratamento: ["tratamento", "andamento", "tramit", "analise", "complementa", "aguardando"]
+  encaminhadas:
+    colunas: ["encaminhada", "situacao", "servico", "outro_servico", "formulario"]
+    padrao: ["encaminh"]
