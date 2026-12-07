@@ -8,21 +8,16 @@ on:
     branches: [main]
     paths: ["src/**", "templates/**", "config.yaml", "data/baseline_*.json", ".github/workflows/atualizar.yml"]
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  atualizar:
+  # ---------------------------------------------------------------- 1) gera o painel e publica o artefato
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: write          # salvar docs/data/*.json no repositório
     steps:
       - uses: actions/checkout@v4
 
@@ -57,11 +52,22 @@ jobs:
             git push
           fi
 
-      - uses: actions/configure-pages@v5
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
 
+  # ---------------------------------------------------------------- 2) publica no GitHub Pages
+  # Job separado: se o GitHub falhar aqui, use "Re-run failed jobs" e só este job roda de novo,
+  # reaproveitando o artefato já gerado (sem refazer a extração).
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
