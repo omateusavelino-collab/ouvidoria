@@ -1,27 +1,18 @@
 {
- "gerado_em": "2026-12-07T11:10:02.655452-03:00",
- "data_referencia_ouvidoria": "30/11/2026",
- "data_referencia_lai": "04/12/2026",
- "linhas": {
-  "ouvidoria": 5655,
-  "pedidos": 2550,
-  "recursos": 332
+ "gerado_em": "2026-12-07T11:30:28.216534-03:00",
+ "data_referencia_ouvidoria": "06/12/2026",
+ "data_referencia_lai": "07/12/2026",
+ "fonte": {
+  "resolveu": "powerbi",
+  "lai": "powerbi"
  },
- "secoes_estaticas_da_baseline": [
-  "lai.satisf/aval",
-  "pf.escolaridade",
-  "pf.profissao",
-  "pf.total",
-  "pj",
-  "subassuntos"
- ],
+ "linhas": {
+  "ouvidoria": 0,
+  "pedidos": 0,
+  "recursos": 0
+ },
+ "secoes_estaticas_da_baseline": [],
  "avisos": [
-  "43 manifestações com situação fora das regras de config.yaml (ouvidoria.situacao). Valores vistos: [('Concluída', 742), ('Cadastrada', 32), ('Encaminhada por Outro Órgão', 7), ('Prorrogada', 4), ('Complementada', 1)]",
-  "a base aberta não traz 'subassunto'; ranking de subassuntos mantido da baseline",
-  "a base aberta não distingue pessoa física/jurídica; total de PF/PJ mantido da baseline",
-  "a base aberta não traz 'escolaridade'; recorte mantido da baseline",
-  "a base aberta não traz 'profissao'; recorte mantido da baseline",
-  "a base aberta não traz o perfil de pessoa jurídica; recorte mantido da baseline",
-  "satisfação do usuário (LAI) não faz parte dos CSVs de pedidos/recursos; mantida da baseline (configure fontes.lai.pesquisa_satisfacao_url se houver base)"
+  "Power BI · satisfação: contei 63 respostas, o painel informa 72"
  ]
 }

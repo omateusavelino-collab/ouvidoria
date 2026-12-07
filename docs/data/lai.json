@@ -6,7 +6,7 @@
   "solic": 5,
   "inicial": 83.33,
   "recurso": 1,
-  "satisf": 5,
+  "satisf": 4.5,
   "aval": 1,
   "dec": [
    [
@@ -22,25 +22,21 @@
   ],
   "ass": [
    [
-    "Acesso à informação",
-    50.0
-   ],
-   [
     "Outros em Comunicações",
-    16.67
+    33.33
    ],
    [
     "Telecomunicações",
-    16.67
+    33.33
    ],
    [
     "Transparência",
-    16.67
+    33.33
    ]
   ],
   "inst": [
    [
-    "Primeira Instância",
+    "1ª Instância",
     1,
     0.0,
     100.0,
@@ -55,7 +51,7 @@
   "rec": 501,
   "resp": 501,
   "tempo": 15.5,
-  "solic": 258,
+  "solic": 319,
   "inicial": 85.63,
   "recurso": 72,
   "satisf": 4.23,
@@ -118,54 +114,54 @@
   ],
   "ass": [
    [
-    "Acesso à informação",
-    63.07
-   ],
-   [
     "Outros em Comunicações",
-    10.58
+    28.65
    ],
    [
     "Telecomunicações",
-    5.59
+    15.14
    ],
    [
     "Transparência",
-    2.59
+    7.03
    ],
    [
     "Legislação",
-    1.8
+    4.86
+   ],
+   [
+    "Coronavírus (COVID-19)",
+    4.32
    ]
   ],
   "inst": [
    [
+    "1ª Instância",
+    72,
+    45.83,
+    51.39,
+    2.78
+   ],
+   [
+    "2ª Instância",
+    23,
+    60.87,
+    17.39,
+    21.74
+   ],
+   [
     "CGU",
     11,
-    80.0,
-    10.0,
-    10.0
+    72.73,
+    9.09,
+    18.18
    ],
    [
     "CMRI",
     2,
-    100.0,
-    0.0,
-    0.0
-   ],
-   [
-    "Primeira Instância",
-    72,
-    47.14,
     50.0,
-    2.86
-   ],
-   [
-    "Segunda Instância",
-    23,
-    63.64,
-    13.64,
-    22.73
+    50.0,
+    0.0
    ]
   ],
   "totrec": 108,
@@ -176,7 +172,7 @@
   "rec": 382,
   "resp": 382,
   "tempo": 14.9,
-  "solic": 212,
+  "solic": 259,
   "inicial": 91.1,
   "recurso": 34,
   "satisf": 3.91,
@@ -235,27 +231,41 @@
   ],
   "ass": [
    [
-    "Acesso à informação",
-    52.09
-   ],
-   [
     "Outros em Comunicações",
-    21.47
+    44.81
    ],
    [
     "Telecomunicações",
-    6.81
+    14.21
    ],
    [
     "Comunicações",
-    6.02
+    12.57
    ],
    [
     "Planejamento e Gestão",
-    5.76
+    12.02
+   ],
+   [
+    "Licitações",
+    2.19
    ]
   ],
   "inst": [
+   [
+    "1ª Instância",
+    34,
+    41.18,
+    58.82,
+    0.0
+   ],
+   [
+    "2ª Instância",
+    9,
+    55.56,
+    33.33,
+    11.11
+   ],
    [
     "CGU",
     6,
@@ -266,23 +276,9 @@
    [
     "CMRI",
     2,
-    100.0,
-    0.0,
+    50.0,
+    50.0,
     0.0
-   ],
-   [
-    "Primeira Instância",
-    34,
-    45.16,
-    54.84,
-    0.0
-   ],
-   [
-    "Segunda Instância",
-    9,
-    55.56,
-    33.33,
-    11.11
    ]
   ],
   "totrec": 51,
@@ -293,10 +289,10 @@
   "rec": 481,
   "resp": 481,
   "tempo": 15.7,
-  "solic": 245,
+  "solic": 306,
   "inicial": 91.68,
   "recurso": 40,
-  "satisf": 4.51,
+  "satisf": 4.6,
   "aval": 49,
   "dec": [
    [
@@ -353,46 +349,46 @@
   "ass": [
    [
     "Comunicações",
-    32.64
-   ],
-   [
-    "Acesso à informação",
-    29.11
+    46.04
    ],
    [
     "Telecomunicações",
-    13.51
+    19.06
    ],
    [
     "Outros em Administração",
-    5.2
+    7.33
    ],
    [
     "Gestão de Pessoas",
-    4.99
+    7.04
+   ],
+   [
+    "Transparência",
+    4.4
    ]
   ],
   "inst": [
+   [
+    "1ª Instância",
+    40,
+    42.5,
+    45.0,
+    12.5
+   ],
+   [
+    "2ª Instância",
+    6,
+    33.33,
+    50.0,
+    16.67
+   ],
    [
     "CGU",
     2,
     50.0,
     0.0,
     50.0
-   ],
-   [
-    "Primeira Instância",
-    40,
-    45.95,
-    40.54,
-    13.51
-   ],
-   [
-    "Segunda Instância",
-    6,
-    66.67,
-    0.0,
-    33.33
    ]
   ],
   "totrec": 48,
@@ -403,10 +399,10 @@
   "rec": 319,
   "resp": 319,
   "tempo": 15.0,
-  "solic": 186,
+  "solic": 227,
   "inicial": 90.91,
   "recurso": 29,
-  "satisf": 4.33,
+  "satisf": 4.38,
   "aval": 21,
   "dec": [
    [
@@ -459,26 +455,40 @@
   "ass": [
    [
     "Comunicações",
-    37.3
-   ],
-   [
-    "Acesso à informação",
-    18.18
+    45.59
    ],
    [
     "Telecomunicações",
-    16.3
+    19.92
    ],
    [
     "Outros em Administração",
-    5.96
+    7.28
    ],
    [
     "Transparência",
-    5.33
+    6.51
+   ],
+   [
+    "Compras públicas",
+    3.45
    ]
   ],
   "inst": [
+   [
+    "1ª Instância",
+    29,
+    34.48,
+    58.62,
+    6.9
+   ],
+   [
+    "2ª Instância",
+    9,
+    33.33,
+    55.56,
+    11.11
+   ],
    [
     "CGU",
     3,
@@ -492,20 +502,6 @@
     100.0,
     0.0,
     0.0
-   ],
-   [
-    "Primeira Instância",
-    29,
-    35.71,
-    57.14,
-    7.14
-   ],
-   [
-    "Segunda Instância",
-    9,
-    33.33,
-    55.56,
-    11.11
    ]
   ],
   "totrec": 42,
@@ -516,10 +512,10 @@
   "rec": 358,
   "resp": 358,
   "tempo": 14.9,
-  "solic": 204,
+  "solic": 241,
   "inicial": 92.74,
   "recurso": 26,
-  "satisf": 4.12,
+  "satisf": 4.39,
   "aval": 33,
   "dec": [
    [
@@ -576,26 +572,40 @@
   "ass": [
    [
     "Comunicações",
-    24.58
-   ],
-   [
-    "Acesso à informação",
-    16.2
+    29.33
    ],
    [
     "Gestão de Pessoas",
-    10.34
+    12.33
    ],
    [
     "Telecomunicações",
-    10.34
+    12.33
    ],
    [
     "TV Radiodifusão e outras mídias",
-    8.94
+    10.67
+   ],
+   [
+    "Transparência e acesso à informação",
+    9.33
    ]
   ],
   "inst": [
+   [
+    "1ª Instância",
+    26,
+    38.46,
+    53.85,
+    7.69
+   ],
+   [
+    "2ª Instância",
+    4,
+    50.0,
+    25.0,
+    25.0
+   ],
    [
     "CGU",
     4,
@@ -606,23 +616,9 @@
    [
     "CMRI",
     2,
-    100.0,
-    0.0,
+    50.0,
+    50.0,
     0.0
-   ],
-   [
-    "Primeira Instância",
-    26,
-    38.46,
-    53.85,
-    7.69
-   ],
-   [
-    "Segunda Instância",
-    4,
-    66.67,
-    0.0,
-    33.33
    ]
   ],
   "totrec": 36,
@@ -633,11 +629,11 @@
   "rec": 503,
   "resp": 460,
   "tempo": 16.2,
-  "solic": 269,
+  "solic": 301,
   "inicial": 94.83,
   "recurso": 26,
-  "satisf": 4.77,
-  "aval": 30,
+  "satisf": 4.58,
+  "aval": 31,
   "dec": [
    [
     "Acesso Concedido",
@@ -710,6 +706,20 @@
   ],
   "inst": [
    [
+    "1ª Instância",
+    26,
+    42.31,
+    46.15,
+    11.54
+   ],
+   [
+    "2ª Instância",
+    9,
+    66.67,
+    33.33,
+    0.0
+   ],
+   [
     "CGU",
     6,
     66.67,
@@ -722,20 +732,6 @@
     100.0,
     0.0,
     0.0
-   ],
-   [
-    "Primeira Instância",
-    26,
-    42.31,
-    46.15,
-    11.54
-   ],
-   [
-    "Segunda Instância",
-    9,
-    66.67,
-    33.33,
-    0.0
    ]
   ],
   "totrec": 44,
@@ -746,11 +742,11 @@
   "rec": 2550,
   "resp": 2507,
   "tempo": 15.4,
-  "solic": 1210,
+  "solic": 1439,
   "inicial": 91.06,
   "recurso": 228,
-  "satisf": 4.35,
-  "aval": 183,
+  "satisf": 4.4,
+  "aval": 184,
   "dec": [
    [
     "Acesso Concedido",
@@ -809,54 +805,54 @@
   ],
   "ass": [
    [
-    "Acesso à informação",
-    30.38
-   ],
-   [
     "Comunicações",
-    15.19
+    21.82
    ],
    [
     "Telecomunicações",
-    9.38
+    13.47
    ],
    [
     "TV Radiodifusão e outras mídias",
-    8.44
+    12.12
    ],
    [
     "Transparência e acesso à informação",
-    7.06
+    10.15
+   ],
+   [
+    "Gestão de Pessoas",
+    8.68
    ]
   ],
   "inst": [
    [
+    "1ª Instância",
+    228,
+    41.67,
+    52.19,
+    6.14
+   ],
+   [
+    "2ª Instância",
+    60,
+    53.33,
+    31.67,
+    15.0
+   ],
+   [
     "CGU",
     32,
-    64.52,
-    25.81,
-    9.68
+    62.5,
+    25.0,
+    12.5
    ],
    [
     "CMRI",
     10,
-    100.0,
-    0.0,
+    70.0,
+    30.0,
     0.0
-   ],
-   [
-    "Primeira Instância",
-    228,
-    43.38,
-    50.23,
-    6.39
-   ],
-   [
-    "Segunda Instância",
-    60,
-    58.18,
-    25.45,
-    16.36
    ]
   ],
   "totrec": 330,

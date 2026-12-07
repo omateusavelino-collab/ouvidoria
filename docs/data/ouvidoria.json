@@ -1,29 +1,23 @@
 {
- "total": 786,
+ "total": 963,
  "situacao": [
   {
    "l": "Respondidas",
-   "v": 742,
+   "v": 756,
    "c": "#16804a",
    "i": "fa-reply"
   },
   {
    "l": "Arquivadas",
-   "v": 0,
+   "v": 170,
    "c": "#5d6b7a",
    "i": "fa-box-archive"
   },
   {
    "l": "Em tratamento",
-   "v": 1,
+   "v": 37,
    "c": "#d98a0b",
    "i": "fa-hourglass-half"
-  },
-  {
-   "l": "Outras situações",
-   "v": 43,
-   "c": "#8a94a3",
-   "i": "fa-ellipsis"
   }
  ],
  "mensal": {
@@ -38,20 +32,22 @@
    "Ago",
    "Set",
    "Out",
-   "Nov"
+   "Nov",
+   "Dez*"
   ],
   "v": [
-   95,
-   94,
-   79,
-   58,
-   66,
+   108,
+   113,
+   100,
    90,
-   75,
-   53,
-   51,
-   61,
-   64
+   81,
+   103,
+   83,
+   62,
+   62,
+   76,
+   77,
+   8
   ]
  },
  "anos": [
@@ -64,63 +60,56 @@
   "2026"
  ],
  "tempo": [
-  19.6,
-  12.3,
-  14.3,
-  13.7,
-  15.6,
-  17.9,
-  18.8
+  10.9,
+  11.3,
+  13.2,
+  13.1,
+  14.9,
+  17.0,
+  17.8
  ],
  "resol": [
-  0.0,
-  52.88,
-  50.55,
-  58.82,
-  66.23,
-  46.51,
-  63.49
+  100.0,
+  87.53,
+  96.86,
+  89.36,
+  85.87,
+  99.9,
+  100.0
  ],
  "tipos": [
   {
    "k": "sol",
    "l": "Solicitação",
-   "v": 321,
+   "v": 398,
    "c": "#1351B4",
    "i": "fa-hand"
   },
   {
    "k": "den",
    "l": "Denúncia",
-   "v": 151,
+   "v": 359,
    "c": "#dc2626",
    "i": "fa-triangle-exclamation"
   },
   {
-   "k": "comu",
-   "l": "Comunicação",
-   "v": 134,
-   "c": "#475569",
-   "i": "fa-circle-question"
-  },
-  {
    "k": "rec",
    "l": "Reclamação",
-   "v": 121,
+   "v": 132,
    "c": "#d98a0b",
    "i": "fa-face-frown"
   },
   {
    "k": "elo",
    "l": "Elogio",
-   "v": 36,
+   "v": 37,
    "c": "#16804a",
    "i": "fa-thumbs-up"
   },
   {
    "k": "sug",
    "l": "Sugestão",
-   "v": 23,
+   "v": 37,
    "c": "#7439b8",
    "i": "fa-lightbulb"
   },
@@ -135,23 +124,23 @@
  "assuntos": [
   [
    "TV Radiodifusão e outras mídias",
-   479
+   524
   ],
   [
    "Gestão de Pessoas",
-   97
+   127
+  ],
+  [
+   "Atendimento ao Público",
+   109
   ],
   [
    "Telecomunicações",
-   77
-  ],
-  [
-   "Atendimento ao público",
-   52
+   92
   ],
   [
    "Tecnologia da Informação e Sistemas",
-   42
+   46
   ],
   [
    "Conduta ética e irregularidades de servidores",
@@ -159,14 +148,30 @@
   ],
   [
    "Assédio moral",
-   6
+   9
+  ],
+  [
+   "Denúncia Crime",
+   8
+  ],
+  [
+   "Gestão Pública",
+   4
+  ],
+  [
+   "Não informado",
+   4
   ],
   [
    "Correios",
    3
   ],
   [
-   "Gestão Pública",
+   "Racismo e Discriminação",
+   3
+  ],
+  [
+   "Transparência e acesso à informação",
    3
   ],
   [
@@ -174,11 +179,7 @@
    2
   ],
   [
-   "Denúncia Crime",
-   2
-  ],
-  [
-   "Racismo e Discriminação",
+   "Fiscalização do Estado",
    2
   ],
   [
@@ -186,11 +187,27 @@
    1
   ],
   [
-   "Ciência, tecnologia e inovação",
+   "Autorização, Regulação e Fiscalização",
    1
   ],
   [
-   "Inclusão Digital",
+   "Conta Gov.Br",
+   1
+  ],
+  [
+   "Defesa da concorrência e do consumidor; defesa comercial",
+   1
+  ],
+  [
+   "Direitos autorais",
+   1
+  ],
+  [
+   "Informações processuais",
+   1
+  ],
+  [
+   "Infraestrutura rural e urbana",
    1
   ],
   [
@@ -198,78 +215,86 @@
    1
   ],
   [
+   "Programas e Benefícios Sociais",
+   1
+  ],
+  [
    "Prêmios e Apostas",
    1
   ],
   [
-   "Transparência e acesso à informação",
+   "Publicidade",
+   1
+  ],
+  [
+   "Redes Sociais",
    1
   ]
  ],
  "subassuntos": [
   [
    "Denúncia de irregularidades relativas a rádio e TV",
-   209
+   259
   ],
   [
    "Aposentadorias e Pensões",
-   61
+   72
   ],
   [
    "Canais de TV",
-   59
-  ],
-  [
-   "Ausência de competência",
-   51
+   65
   ],
   [
    "Assuntos relacionados a outorgas de Rádios e TVs",
-   45
+   56
+  ],
+  [
+   "Ausência de competência",
+   56
+  ],
+  [
+   "Incompreensível",
+   39
+  ],
+  [
+   "Andamento de processos",
+   38
   ],
   [
    "Inclusão digital",
    38
   ],
   [
-   "Andamento de processos",
-   30
-  ],
-  [
-   "Incompreensível",
-   29
-  ],
-  [
    "SEI pesquisa pública",
-   23
+   24
   ],
   [
    "Rádio Comunitária",
    22
   ],
   [
-   "Sinal de TV",
-   16
+   "TV digital",
+   20
   ],
   [
-   "TV digital",
-   16
+   "Sinal de TV",
+   18
   ],
   [
    "Servidores",
+   16
+  ],
+  [
+   "Solicitar Computadores Recondicionados",
    14
   ],
   [
    "Colaboradores",
-   11
-  ],
-  [
-   "Solicitar Computadores Recondicionados",
-   11
+   13
   ],
   [
    "Digitaliza Brasil",
-   10
+   11
   ],
   [
    "SOUGOV.BR",
@@ -277,14 +302,30 @@
   ],
   [
    "Comportamento inapropriado",
+   9
+  ],
+  [
+   "Insuficiência de elementos",
+   9
+  ],
+  [
+   "Conectividade",
    8
+  ],
+  [
+   "Internet",
+   7
   ],
   [
    "Rádio Comercial",
    7
   ],
   [
-   "Conectividade",
+   "Contracheque",
+   6
+  ],
+  [
+   "FUNTTEL/FISTEL/FUST",
    6
   ],
   [
@@ -292,15 +333,7 @@
    6
   ],
   [
-   "Internet",
-   6
-  ],
-  [
-   "SEI usuário externo",
-   6
-  ],
-  [
-   "Contracheque",
+   "Benefícios",
    5
   ],
   [
@@ -308,11 +341,11 @@
    5
   ],
   [
-   "FUNTTEL/FISTEL/FUST",
+   "Programa Brasil Antenado",
    5
   ],
   [
-   "Insuficiência de elementos",
+   "SEI usuário externo",
    5
   ],
   [
@@ -320,7 +353,15 @@
    5
   ],
   [
-   "Benefícios",
+   "A voz do Brasil",
+   4
+  ],
+  [
+   "Colaboradores terceirizados",
+   4
+  ],
+  [
+   "Conduta imprópria nas relações de trabalho",
    4
   ],
   [
@@ -332,19 +373,11 @@
    4
   ],
   [
-   "Programa Brasil Antenado",
-   4
-  ],
-  [
    "5G",
    3
   ],
   [
-   "A voz do Brasil",
-   3
-  ],
-  [
-   "Colaboradores terceirizados",
+   "Acesso a processo",
    3
   ],
   [
@@ -360,7 +393,11 @@
    3
   ],
   [
-   "Acesso a processo",
+   "Contratos",
+   2
+  ],
+  [
+   "Discriminação",
    2
   ],
   [
@@ -368,12 +405,12 @@
    2
   ],
   [
-   "Retransmissão TV/RTV",
+   "Obter outorga para exercer serviço de RTV",
    2
   ],
   [
-   "SEI - Sistema Eletrônico de Informações",
-   1
+   "Retransmissão TV/RTV",
+   2
   ],
   [
    "Acumulação ilegal de cargo",
@@ -389,14 +426,6 @@
   ],
   [
    "Concursos",
-   1
-  ],
-  [
-   "Conduta imprópria nas relações de trabalho",
-   1
-  ],
-  [
-   "Contratos",
    1
   ],
   [
@@ -428,6 +457,10 @@
    1
   ],
   [
+   "Informar alterações de caráter jurídico da emissora de radiodifusão comunitária",
+   1
+  ],
+  [
    "Nomeação/Recondução",
    1
   ],
@@ -445,6 +478,18 @@
   ],
   [
    "Protocolo digital",
+   1
+  ],
+  [
+   "Racismo religioso",
+   1
+  ],
+  [
+   "Relações interinstitucionais",
+   1
+  ],
+  [
+   "SEI - Sistema Eletrônico de Informações",
    1
   ],
   [
@@ -473,7 +518,7 @@
   ]
  ],
  "satisfacao": {
-  "media": 71.03,
+  "media": 68.4,
   "respostas": 63,
   "niveis": [
    {
@@ -509,93 +554,92 @@
   ]
  },
  "pf": {
-  "total": 475,
+  "total": 494,
   "idade": {
-   "n": 24,
+   "n": 93,
    "d": [
     [
      "0–19 anos",
-     0
+     1
     ],
     [
      "20–39 anos",
-     12
+     29
     ],
     [
      "40–59 anos",
-     9
+     47
     ],
     [
      "60–79 anos",
-     3
+     13
     ],
     [
      "80 anos ou mais",
-     0
+     3
     ]
    ]
   },
   "genero": {
-   "n": 175,
+   "n": 327,
    "d": [
     [
      "Masculino",
-     146,
+     109,
      "#1f5f86",
      "fa-person"
     ],
     [
      "Feminino",
-     28,
+     109,
      "#2e9b8f",
      "fa-person-dress"
     ],
     [
      "Outro",
-     1,
+     109,
      "#7439b8",
      "fa-user"
     ]
    ]
   },
   "uf": {
-   "n": 786,
+   "n": 97,
    "d": {
-    "NI": 652,
-    "SP": 23,
-    "CE": 15,
-    "MG": 14,
-    "PE": 11,
+    "SP": 20,
     "DF": 9,
-    "ES": 9,
-    "PB": 9,
-    "RS": 9,
+    "MG": 9,
     "BA": 8,
-    "RJ": 7,
-    "MA": 5,
+    "PE": 8,
+    "CE": 7,
+    "RJ": 6,
+    "RS": 6,
     "PR": 5,
-    "RN": 3,
+    "PB": 4,
+    "ES": 3,
+    "MA": 3,
     "GO": 2,
     "MT": 2,
+    "RN": 2,
     "AL": 1,
     "RO": 1,
     "SC": 1
    }
   },
   "raca": {
-   "n": 125,
+   "n": 86,
    "d": [
     [
      "Branca",
-     82
+     52
     ],
     [
      "Parda",
-     36
+     28
     ],
     [
      "Preta",
-     5
+     4
     ],
     [
      "Indígena",
@@ -604,15 +648,15 @@
    ]
   },
   "escolaridade": {
-   "n": 65,
+   "n": 79,
    "d": [
     [
      "Ensino Superior",
-     20
+     25
     ],
     [
      "Ensino Médio",
-     18
+     24
     ],
     [
      "Pós-graduação",
@@ -620,11 +664,11 @@
     ],
     [
      "Ensino Fundamental",
-     6
+     7
     ],
     [
      "Mestrado/Doutorado",
-     5
+     7
     ],
     [
      "Sem instrução formal",
@@ -633,15 +677,23 @@
    ]
   },
   "profissao": {
-   "n": 65,
+   "n": 74,
    "d": [
     [
      "Outra",
-     15
+     19
     ],
     [
-     "Profissional liberal/autônomo",
-     10
+     "Profis. Liberal/autônomo",
+     11
+    ],
+    [
+     "Estudante",
+     8
+    ],
+    [
+     "Empregado - setor privado",
+     7
     ],
     [
      "Professor",
@@ -649,31 +701,23 @@
     ],
     [
      "Servidor público federal",
-     6
-    ],
-    [
-     "Empregado - setor privado",
-     5
-    ],
-    [
-     "Estudante",
-     5
+     7
     ],
     [
      "Jornalista",
-     5
-    ],
-    [
-     "Não informado",
-     5
+     6
     ],
     [
      "Pesquisador",
-     3
+     4
     ],
     [
      "Empresário/empreendedor",
      2
+    ],
+    [
+     "Membro de ONG nacional",
+     1
     ],
     [
      "Servidor público estadual",
@@ -691,7 +735,7 @@
    "n": 3,
    "d": [
     [
-     "Órgão público municipal",
+     "Outro",
      1
     ],
     [
@@ -699,7 +743,7 @@
      1
     ],
     [
-     "Outro",
+     "Órgão público municipal",
      1
     ]
    ]
