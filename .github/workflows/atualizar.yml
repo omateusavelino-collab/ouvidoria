@@ -1,0 +1,61 @@
+name: Atualizar painel Ouvidoria/LAI
+
+on:
+  schedule:
+    - cron: "0 10 * * *"      # todo dia às 07h (Brasília)
+  workflow_dispatch:           # botão "Run workflow"
+  push:
+    branches: [main]
+    paths: ["src/**", "templates/**", "config.yaml", "data/baseline_*.json", ".github/workflows/atualizar.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Testes
+        run: python -m pytest -q tests
+
+      - name: Extrair dados da CGU e gerar o painel
+        run: python -m extrator
+        env:
+          PYTHONPATH: src
+
+      - name: Guardar os dados no repositório
+        run: |
+          git config user.name  "painel-bot"
+          git config user.email "painel-bot@users.noreply.github.com"
+          git add docs
+          if ! git diff --staged --quiet; then
+            git commit -m "dados: atualização automática $(date -u +%F)"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
