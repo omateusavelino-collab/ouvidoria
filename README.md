@@ -1,16 +1,19 @@
-# Painel Ouvidoria / LAI — MCom
+# Extrator de dados — Painéis Ouvidoria / LAI (MCom)
 
-Extrator que lê os **dados abertos da CGU** (Fala.BR — Manifestações de Ouvidoria e LAI), filtra o Ministério das Comunicações, recalcula os indicadores do **Painel Resolveu?** e do **Painel LAI** e republica o `ouvidoria.html` automaticamente via GitHub Actions + GitHub Pages.
+Lê o Power BI da Central de Painéis da CGU (com os dados abertos do Fala.BR como reserva), filtra o Ministério das Comunicações e grava **somente JSON** em `dados/`. Este repositório não contém nem publica HTML.
 
-| Pasta / arquivo | Função |
+| Arquivo | Conteúdo |
 |---|---|
-| `src/extrator/` | `powerbi.py`/`dsr.py` (cliente Power BI), `pbi_resolveu.py`/`pbi_lai.py` (mapeamento), `ouvidoria.py`/`lai.py` (dados abertos), `render.py`, `cli.py` |
-| `templates/ouvidoria.template.html` | o HTML original com marcadores `{{...}}` e `{{DADOS_JSON}}` / `{{LAI_JSON}}` |
-| `config.yaml` | filtro do órgão, URLs de origem, regras de interpretação da situação |
-| `data/baseline_*.json` | valores do HTML original; usados só onde a base aberta não traz o dado |
-| `docs/` | saída publicada (`index.html` + `data/*.json` + `data/meta.json`) |
-| `tools/make_template.py` | gera o template a partir do HTML original (uso único) |
+| `dados/painel.json` | tudo que o HTML precisa: `ouvidoria`, `lai`, `lai_anos`, `textos` (totais e datas já formatados) e `meta` |
+| `dados/ouvidoria.json` | objeto `DADOS` (Resolveu?) |
+| `dados/lai.json` | objeto `LAI` (Painel LAI) |
+| `dados/meta.json` | fonte usada, datas de referência e avisos da execução |
 
-**Fonte dos dados:** por padrão o extrator lê o **Power BI da Central de Painéis** (mesmos números do painel) e, se ele falhar, cai para os **dados abertos do Fala.BR**. Detalhes e ponto de atenção sobre autenticação em [POWERBI.md](POWERBI.md). Teste local: `PYTHONPATH=src python -m extrator.diagnostico`.
+| Pasta | Função |
+|---|---|
+| `src/extrator/` | cliente do Power BI (`powerbi.py`, `dsr.py`), mapeamentos (`pbi_resolveu.py`, `pbi_lai.py`), reserva por dados abertos (`ouvidoria.py`, `lai.py`) e `cli.py` |
+| `baseline/` | últimos valores conhecidos; usados só onde a fonte não traz o dado |
+| `config.yaml` | filtro do órgão, fonte (`powerbi.usar`) e regras |
+| `.github/workflows/atualizar.yml` | execução diária e gravação dos JSON |
 
-Os avisos de cada execução (o que veio da base aberta e o que ficou na baseline) aparecem no *Summary* do workflow e em `docs/data/meta.json`.
+Detalhes do acesso ao Power BI em [POWERBI.md](POWERBI.md).

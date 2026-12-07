@@ -21,27 +21,36 @@ def saida(tmp_path_factory):
     return out
 
 
-def test_html_sem_marcadores(saida):
-    html = (saida / "index.html").read_text(encoding="utf8")
-    assert "{{" not in html
+def test_so_gera_json_e_nenhum_html(saida):
+    nomes = sorted(p.name for p in saida.iterdir())
+    assert nomes == ["lai.json", "meta.json", "ouvidoria.json", "painel.json"]
+
+
+def test_painel_json_tem_tudo_que_o_html_precisa(saida):
+    j = json.loads((saida / "painel.json").read_text(encoding="utf8"))
+    assert {"versao", "gerado_em", "ano", "ouvidoria", "lai", "lai_anos", "textos", "meta"} <= set(j)
+    assert j["ouvidoria"] == json.loads((saida / "ouvidoria.json").read_text(encoding="utf8"))
+    assert j["lai_anos"][-1] == str(j["ano"]) and "{{" not in json.dumps(j)
+    for k in ("TOTAL", "D_RES", "D_LAI", "ANO_FIM", "GERADO_EM", "PRAZO_NOTA", "SAT_MEDIA"):
+        assert j["textos"][k]
 
 
 def test_json_tem_o_mesmo_esquema_da_baseline(saida):
-    base = json.loads((RAIZ / "data" / "baseline_ouvidoria.json").read_text(encoding="utf8"))
-    novo = json.loads((saida / "data" / "ouvidoria.json").read_text(encoding="utf8"))
+    base = json.loads((RAIZ / "baseline" / "ouvidoria.json").read_text(encoding="utf8"))
+    novo = json.loads((saida / "ouvidoria.json").read_text(encoding="utf8"))
     assert set(novo) == set(base)
     assert set(novo["pf"]) == set(base["pf"])
     assert novo["tipos"][0]["v"] >= novo["tipos"][-1]["v"]
     assert sum(s["v"] for s in novo["situacao"]) == novo["total"]
-    lai_b = json.loads((RAIZ / "data" / "baseline_lai.json").read_text(encoding="utf8"))
-    lai_n = json.loads((saida / "data" / "lai.json").read_text(encoding="utf8"))
+    lai_b = json.loads((RAIZ / "baseline" / "lai.json").read_text(encoding="utf8"))
+    lai_n = json.loads((saida / "lai.json").read_text(encoding="utf8"))
     assert "Todo o período" in lai_n
     for ano, bloco in lai_n.items():
         assert set(bloco) == set(lai_b["2026"]), ano
 
 
 def test_so_o_orgao_configurado(saida):
-    meta = json.loads((saida / "data" / "meta.json").read_text(encoding="utf8"))
+    meta = json.loads((saida / "meta.json").read_text(encoding="utf8"))
     assert meta["linhas"]["ouvidoria"] == 500      # 100 das 600 são de outro órgão na fixture
     assert meta["linhas"]["pedidos"] == 320
 

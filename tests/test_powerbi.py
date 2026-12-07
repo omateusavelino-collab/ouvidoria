@@ -14,8 +14,8 @@ from extrator.powerbi import Consulta, lit, quadro, vazio  # noqa: E402
 
 REAIS = json.loads((RAIZ / "tests" / "fixtures" / "dsr_reais.json").read_text(encoding="utf8"))
 CFG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf8"))
-BASE_O = json.loads((RAIZ / "data" / "baseline_ouvidoria.json").read_text(encoding="utf8"))
-BASE_L = json.loads((RAIZ / "data" / "baseline_lai.json").read_text(encoding="utf8"))
+BASE_O = json.loads((RAIZ / "baseline" / "ouvidoria.json").read_text(encoding="utf8"))
+BASE_L = json.loads((RAIZ / "baseline" / "lai.json").read_text(encoding="utf8"))
 
 
 # ---------------------------------------------------------------- decodificador (HAR reais)
@@ -254,17 +254,6 @@ def test_autenticacao_tenta_alternativas_e_lembra_a_que_funcionou():
     p = PainelPublico("lai", sessao=SessaoFalsa(con, auth_aceita="none")).conectar()
     p.consultar(["Medidas::x"]); p.consultar(["Medidas::y"])
     assert [a for _, a, _ in p.s.posts] == ["mwc", "none", "none"]        # 1ª consulta testa; a 2ª já usa a que funcionou
-
-
-def test_html_final_pelo_caminho_power_bi(tmp_path):
-    """Renderiza o template com o resultado do painel falso e confere os números no HTML."""
-    from extrator.render import renderizar
-    d, tk_o, *_ = pbi_resolveu.extrair(PainelFalso(respostas_resolveu()), CFG, BASE_O, hoje=pd.Timestamp(2026, 12, 7))
-    lai, tk_l, *_ = pbi_lai.extrair(PainelFalso(respostas_lai()), CFG, BASE_L, hoje=pd.Timestamp(2026, 12, 7), ano_minimo_fim=2026)
-    tpl = (RAIZ / "templates" / "ouvidoria.template.html").read_text(encoding="utf8")
-    html = renderizar(tpl, {**tk_o, **tk_l, "DADOS_JSON": d, "LAI_JSON": lai, "GERADO_EM": "teste"})
-    assert "{{" not in html and "Atualizado em 10/11/2026" in html
-    (tmp_path / "index.html").write_text(html, encoding="utf8")
 
 
 def test_nulos_viram_none_e_nao_a_string_nan():

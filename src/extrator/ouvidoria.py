@@ -330,7 +330,7 @@ def _inteiro(v) -> str:  # 100.0 -> "100"
 
 
 def montar_tokens(d: dict, x: dict) -> dict:
-    """Marcadores do template a partir do objeto DADOS final e de `x` (dados que não ficam em DADOS)."""
+    """Textos prontos (totais, datas, percentuais formatados) que o HTML mostra, a partir do DADOS final e de `x`."""
     total = d["total"]
     n_resp, n_arq, n_trat = (d["situacao"][k]["v"] for k in range(3))
     tempo_atual = d["tempo"][-1] if d["tempo"] else 0

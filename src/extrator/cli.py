@@ -1,4 +1,4 @@
-"""Linha de comando: baixa os dados abertos da CGU, calcula os indicadores e gera o painel."""
+"""Linha de comando: lê o Power BI (ou os dados abertos) da CGU, calcula os indicadores e grava só JSON em dados/."""
 from __future__ import annotations
 
 import argparse
@@ -17,7 +17,6 @@ from . import ouvidoria as ouv_mod
 from . import pbi_lai, pbi_resolveu
 from .powerbi import PainelPublico
 from .common import csvs_do_zip, ler_csv_filtrado, norm_texto
-from .render import renderizar
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 COL_ORGAO = ("nome_orgao", "orgaodestinatario", "orgao_destinatario", "orgaopedido", "orgao")
@@ -85,16 +84,16 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=str(RAIZ / "config.yaml"))
     ap.add_argument("--fonte", choices=["auto", "powerbi", "abertos"], help="sobrescreve powerbi.usar do config.yaml")
     ap.add_argument("--entrada", help="pasta com ouvidoria*.csv|zip, pedidos*.csv|zip, recursos*.csv|zip (modo offline)")
-    ap.add_argument("--saida", default=str(RAIZ / "docs"))
+    ap.add_argument("--saida", default=str(RAIZ / "dados"))
     ap.add_argument("--cache", default=str(RAIZ / ".cache"))
     a = ap.parse_args(argv)
 
     cfg = yaml.safe_load(pathlib.Path(a.config).read_text(encoding="utf8"))
     saida = pathlib.Path(a.saida)
-    (saida / "data").mkdir(parents=True, exist_ok=True)
+    saida.mkdir(parents=True, exist_ok=True)
 
-    base_o = json.loads((RAIZ / "data" / "baseline_ouvidoria.json").read_text(encoding="utf8"))
-    base_l = json.loads((RAIZ / "data" / "baseline_lai.json").read_text(encoding="utf8"))
+    base_o = json.loads((RAIZ / "baseline" / "ouvidoria.json").read_text(encoding="utf8"))
+    base_l = json.loads((RAIZ / "baseline" / "lai.json").read_text(encoding="utf8"))
     fonte = a.fonte or ("abertos" if a.entrada else cfg.get("powerbi", {}).get("usar", "auto"))
 
     res_o = res_l = None
@@ -133,16 +132,15 @@ def main(argv=None) -> int:
     lai, tk_l, av_l, est_l = res_l
 
     agora = datetime.now(zoneinfo.ZoneInfo("America/Sao_Paulo"))
-    tokens = {**tk_o, **tk_l, "DADOS_JSON": dados, "LAI_JSON": lai, "GERADO_EM": agora.strftime("%d/%m/%Y %H:%M")}
-    tpl = (RAIZ / "templates" / "ouvidoria.template.html").read_text(encoding="utf8")
-    (saida / "index.html").write_text(renderizar(tpl, tokens), encoding="utf8")
-
+    textos = {**tk_o, **{k: v for k, v in tk_l.items() if k != "LAI_ANOS_JSON"}, "GERADO_EM": agora.strftime("%d/%m/%Y %H:%M")}
     meta = {"gerado_em": agora.isoformat(), "data_referencia_ouvidoria": tk_o["D_RES"], "data_referencia_lai": tk_l["D_LAI"],
             "fonte": origem, "linhas": {"ouvidoria": len(ouv), "pedidos": len(ped), "recursos": len(rec)},
             "secoes_estaticas_da_baseline": sorted(set(est_o + est_l)), "avisos": notas + av_o + av_l}
-    (saida / "data" / "ouvidoria.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf8")
-    (saida / "data" / "lai.json").write_text(json.dumps(lai, ensure_ascii=False, indent=1), encoding="utf8")
-    (saida / "data" / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf8")
+    # painel.json = tudo que o HTML precisa, num único arquivo; os demais são para outros consumidores
+    painel = {"versao": 1, "gerado_em": meta["gerado_em"], "ano": int(tk_o["ANO_FIM"]), "ouvidoria": dados, "lai": lai,
+              "lai_anos": tk_l["LAI_ANOS_JSON"], "textos": textos, "meta": meta}
+    for nome, obj in (("painel", painel), ("ouvidoria", dados), ("lai", lai), ("meta", meta)):
+        (saida / f"{nome}.json").write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf8")
 
     md = [f"## Painel Ouvidoria/LAI — {agora:%d/%m/%Y %H:%M}", "",
           f"- Ouvidoria até **{tk_o['D_RES']}** · {dados['total']} manifestações em {tk_o['ANO_FIM']}",

@@ -14,7 +14,7 @@ As consultas são montadas por `powerbi.py` com os mesmos nomes de tabelas, colu
 Os HAR enviados têm os cabeçalhos `Authorization` removidos (o Chrome faz isso ao exportar). Por isso o esquema de autenticação das etapas 2 e 3 vem do comportamento padrão do Power BI embutido (`EmbedToken` / `MWCToken`). O extrator tenta `MWCToken`, depois sem cabeçalho e depois `EmbedToken`, e lembra o que funcionou. O passo **Diagnóstico do Power BI** do workflow mostra qual deu certo. Se todos forem recusados, exporte o HAR de novo com **"Save all as HAR with sensitive data"** e compare o cabeçalho `authorization` da chamada `.../QueryExecutionService/automatic/public/query`.
 
 ## Se o painel mudar
-- Renomearam uma medida/coluna: o bloco afetado falha sozinho, mantém o valor anterior e aparece em **Avisos** (`docs/data/meta.json` e Summary do workflow). Ajuste o nome em `pbi_resolveu.py` / `pbi_lai.py`. O nome certo está no HAR (aba *Network* → `query` → *Payload*, campo `Property`).
+- Renomearam uma medida/coluna: o bloco afetado falha sozinho, mantém o valor anterior e aparece em **Avisos** (`dados/meta.json` e Summary do workflow). Ajuste o nome em `pbi_resolveu.py` / `pbi_lai.py`. O nome certo está no HAR (aba *Network* → `query` → *Payload*, campo `Property`).
 - O Power BI deixou de responder: com `powerbi.usar: auto` o extrator cai para os dados abertos do Fala.BR.
 
 ## Segurança
