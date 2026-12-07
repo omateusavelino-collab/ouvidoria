@@ -1,0 +1,862 @@
+{
+ "2020": {
+  "rec": 6,
+  "resp": 6,
+  "tempo": 17.7,
+  "solic": 5,
+  "inicial": 83.33,
+  "recurso": 1,
+  "satisf": 4.5,
+  "aval": 1,
+  "dec": [
+   [
+    "Acesso Concedido",
+    100.0
+   ]
+  ],
+  "recdec": [
+   [
+    "Deferido",
+    100.0
+   ]
+  ],
+  "ass": [
+   [
+    "Outros em Comunicações",
+    33.33
+   ],
+   [
+    "Telecomunicações",
+    33.33
+   ],
+   [
+    "Transparência",
+    33.33
+   ]
+  ],
+  "inst": [
+   [
+    "1ª Instância",
+    1,
+    0.0,
+    100.0,
+    0.0
+   ]
+  ],
+  "totrec": 1,
+  "no_prazo": 100,
+  "fora": 0
+ },
+ "2021": {
+  "rec": 501,
+  "resp": 501,
+  "tempo": 15.5,
+  "solic": 319,
+  "inicial": 85.63,
+  "recurso": 72,
+  "satisf": 4.23,
+  "aval": 26,
+  "dec": [
+   [
+    "Acesso Concedido",
+    84.23
+   ],
+   [
+    "Acesso Parcialmente Concedido",
+    4.99
+   ],
+   [
+    "Acesso Negado",
+    3.39
+   ],
+   [
+    "Pergunta Duplicada/Repetida",
+    3.39
+   ],
+   [
+    "Órgão não tem competência para responder sobre o assunto",
+    2.4
+   ],
+   [
+    "Informação Inexistente",
+    0.8
+   ],
+   [
+    "Não se trata de solicitação de informação",
+    0.8
+   ]
+  ],
+  "recdec": [
+   [
+    "Indeferido",
+    48.15
+   ],
+   [
+    "Deferido",
+    36.11
+   ],
+   [
+    "Parcialmente deferido",
+    7.41
+   ],
+   [
+    "Não conhecimento",
+    3.7
+   ],
+   [
+    "Perda de objeto",
+    3.7
+   ],
+   [
+    "Perda de objeto parcial",
+    0.93
+   ]
+  ],
+  "ass": [
+   [
+    "Outros em Comunicações",
+    28.65
+   ],
+   [
+    "Telecomunicações",
+    15.14
+   ],
+   [
+    "Transparência",
+    7.03
+   ],
+   [
+    "Legislação",
+    4.86
+   ],
+   [
+    "Coronavírus (COVID-19)",
+    4.32
+   ]
+  ],
+  "inst": [
+   [
+    "1ª Instância",
+    72,
+    45.83,
+    51.39,
+    2.78
+   ],
+   [
+    "2ª Instância",
+    23,
+    60.87,
+    17.39,
+    21.74
+   ],
+   [
+    "CGU",
+    11,
+    72.73,
+    9.09,
+    18.18
+   ],
+   [
+    "CMRI",
+    2,
+    50.0,
+    50.0,
+    0.0
+   ]
+  ],
+  "totrec": 108,
+  "no_prazo": 100,
+  "fora": 0
+ },
+ "2022": {
+  "rec": 382,
+  "resp": 382,
+  "tempo": 14.9,
+  "solic": 259,
+  "inicial": 91.1,
+  "recurso": 34,
+  "satisf": 3.91,
+  "aval": 23,
+  "dec": [
+   [
+    "Acesso Concedido",
+    80.63
+   ],
+   [
+    "Acesso Parcialmente Concedido",
+    5.76
+   ],
+   [
+    "Acesso Negado",
+    4.71
+   ],
+   [
+    "Órgão não tem competência para responder sobre o assunto",
+    3.4
+   ],
+   [
+    "Pergunta Duplicada/Repetida",
+    2.88
+   ],
+   [
+    "Informação Inexistente",
+    1.83
+   ],
+   [
+    "Não se trata de solicitação de informação",
+    0.79
+   ]
+  ],
+  "recdec": [
+   [
+    "Deferido",
+    43.14
+   ],
+   [
+    "Indeferido",
+    39.22
+   ],
+   [
+    "Perda de objeto",
+    7.84
+   ],
+   [
+    "Não conhecimento",
+    5.88
+   ],
+   [
+    "Parcialmente deferido",
+    3.92
+   ]
+  ],
+  "ass": [
+   [
+    "Outros em Comunicações",
+    44.81
+   ],
+   [
+    "Telecomunicações",
+    14.21
+   ],
+   [
+    "Comunicações",
+    12.57
+   ],
+   [
+    "Planejamento e Gestão",
+    12.02
+   ],
+   [
+    "Licitações",
+    2.19
+   ]
+  ],
+  "inst": [
+   [
+    "1ª Instância",
+    34,
+    41.18,
+    58.82,
+    0.0
+   ],
+   [
+    "2ª Instância",
+    9,
+    55.56,
+    33.33,
+    11.11
+   ],
+   [
+    "CGU",
+    6,
+    50.0,
+    33.33,
+    16.67
+   ],
+   [
+    "CMRI",
+    2,
+    50.0,
+    50.0,
+    0.0
+   ]
+  ],
+  "totrec": 51,
+  "no_prazo": 100,
+  "fora": 0
+ },
+ "2023": {
+  "rec": 481,
+  "resp": 481,
+  "tempo": 15.7,
+  "solic": 306,
+  "inicial": 91.68,
+  "recurso": 40,
+  "satisf": 4.6,
+  "aval": 49,
+  "dec": [
+   [
+    "Acesso Concedido",
+    75.88
+   ],
+   [
+    "Acesso Parcialmente Concedido",
+    8.73
+   ],
+   [
+    "Pergunta Duplicada/Repetida",
+    4.99
+   ],
+   [
+    "Acesso Negado",
+    3.95
+   ],
+   [
+    "Órgão não tem competência para responder sobre o assunto",
+    3.74
+   ],
+   [
+    "Informação Inexistente",
+    2.08
+   ],
+   [
+    "Não se trata de solicitação de informação",
+    0.62
+   ]
+  ],
+  "recdec": [
+   [
+    "Indeferido",
+    35.42
+   ],
+   [
+    "Deferido",
+    31.25
+   ],
+   [
+    "Parcialmente deferido",
+    14.58
+   ],
+   [
+    "Perda de objeto",
+    12.5
+   ],
+   [
+    "Não conhecimento",
+    6.25
+   ]
+  ],
+  "ass": [
+   [
+    "Comunicações",
+    46.04
+   ],
+   [
+    "Telecomunicações",
+    19.06
+   ],
+   [
+    "Outros em Administração",
+    7.33
+   ],
+   [
+    "Gestão de Pessoas",
+    7.04
+   ],
+   [
+    "Transparência",
+    4.4
+   ]
+  ],
+  "inst": [
+   [
+    "1ª Instância",
+    40,
+    42.5,
+    45.0,
+    12.5
+   ],
+   [
+    "2ª Instância",
+    6,
+    33.33,
+    50.0,
+    16.67
+   ],
+   [
+    "CGU",
+    2,
+    50.0,
+    0.0,
+    50.0
+   ]
+  ],
+  "totrec": 48,
+  "no_prazo": 100,
+  "fora": 0
+ },
+ "2024": {
+  "rec": 319,
+  "resp": 319,
+  "tempo": 15.0,
+  "solic": 227,
+  "inicial": 90.91,
+  "recurso": 29,
+  "satisf": 4.38,
+  "aval": 21,
+  "dec": [
+   [
+    "Acesso Concedido",
+    77.12
+   ],
+   [
+    "Acesso Parcialmente Concedido",
+    6.9
+   ],
+   [
+    "Acesso Negado",
+    4.39
+   ],
+   [
+    "Informação Inexistente",
+    3.45
+   ],
+   [
+    "Pergunta Duplicada/Repetida",
+    3.45
+   ],
+   [
+    "Órgão não tem competência para responder sobre o assunto",
+    2.82
+   ],
+   [
+    "Não se trata de solicitação de informação",
+    1.88
+   ]
+  ],
+  "recdec": [
+   [
+    "Deferido",
+    54.76
+   ],
+   [
+    "Indeferido",
+    35.71
+   ],
+   [
+    "Parcialmente deferido",
+    7.14
+   ],
+   [
+    "Perda de objeto",
+    2.38
+   ]
+  ],
+  "ass": [
+   [
+    "Comunicações",
+    45.59
+   ],
+   [
+    "Telecomunicações",
+    19.92
+   ],
+   [
+    "Outros em Administração",
+    7.28
+   ],
+   [
+    "Transparência",
+    6.51
+   ],
+   [
+    "Compras públicas",
+    3.45
+   ]
+  ],
+  "inst": [
+   [
+    "1ª Instância",
+    29,
+    34.48,
+    58.62,
+    6.9
+   ],
+   [
+    "2ª Instância",
+    9,
+    33.33,
+    55.56,
+    11.11
+   ],
+   [
+    "CGU",
+    3,
+    33.33,
+    66.67,
+    0.0
+   ],
+   [
+    "CMRI",
+    1,
+    100.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "totrec": 42,
+  "no_prazo": 100,
+  "fora": 0
+ },
+ "2025": {
+  "rec": 358,
+  "resp": 358,
+  "tempo": 14.9,
+  "solic": 241,
+  "inicial": 92.74,
+  "recurso": 26,
+  "satisf": 4.39,
+  "aval": 33,
+  "dec": [
+   [
+    "Acesso Concedido",
+    68.44
+   ],
+   [
+    "Acesso Parcialmente Concedido",
+    7.26
+   ],
+   [
+    "Órgão não tem competência para responder sobre o assunto",
+    5.59
+   ],
+   [
+    "Informação Inexistente",
+    5.31
+   ],
+   [
+    "Acesso Negado",
+    4.75
+   ],
+   [
+    "Não se trata de solicitação de informação",
+    4.47
+   ],
+   [
+    "Pergunta Duplicada/Repetida",
+    4.19
+   ]
+  ],
+  "recdec": [
+   [
+    "Deferido",
+    41.67
+   ],
+   [
+    "Não conhecimento",
+    25.0
+   ],
+   [
+    "Indeferido",
+    19.44
+   ],
+   [
+    "Parcialmente deferido",
+    8.33
+   ],
+   [
+    "Perda de objeto",
+    5.56
+   ]
+  ],
+  "ass": [
+   [
+    "Comunicações",
+    29.33
+   ],
+   [
+    "Gestão de Pessoas",
+    12.33
+   ],
+   [
+    "Telecomunicações",
+    12.33
+   ],
+   [
+    "TV Radiodifusão e outras mídias",
+    10.67
+   ],
+   [
+    "Transparência e acesso à informação",
+    9.33
+   ]
+  ],
+  "inst": [
+   [
+    "1ª Instância",
+    26,
+    38.46,
+    53.85,
+    7.69
+   ],
+   [
+    "2ª Instância",
+    4,
+    50.0,
+    25.0,
+    25.0
+   ],
+   [
+    "CGU",
+    4,
+    75.0,
+    25.0,
+    0.0
+   ],
+   [
+    "CMRI",
+    2,
+    50.0,
+    50.0,
+    0.0
+   ]
+  ],
+  "totrec": 36,
+  "no_prazo": 100,
+  "fora": 0
+ },
+ "2026": {
+  "rec": 503,
+  "resp": 460,
+  "tempo": 16.2,
+  "solic": 301,
+  "inicial": 94.83,
+  "recurso": 26,
+  "satisf": 4.58,
+  "aval": 31,
+  "dec": [
+   [
+    "Acesso Concedido",
+    74.13
+   ],
+   [
+    "Acesso Parcialmente Concedido",
+    9.35
+   ],
+   [
+    "Acesso Negado",
+    5.0
+   ],
+   [
+    "Não se trata de solicitação de informação",
+    4.57
+   ],
+   [
+    "Informação Inexistente",
+    3.48
+   ],
+   [
+    "Pergunta Duplicada/Repetida",
+    2.39
+   ],
+   [
+    "Órgão não tem competência para responder sobre o assunto",
+    1.09
+   ]
+  ],
+  "recdec": [
+   [
+    "Deferido",
+    38.64
+   ],
+   [
+    "Indeferido",
+    31.82
+   ],
+   [
+    "Não conhecimento",
+    22.73
+   ],
+   [
+    "Parcialmente deferido",
+    6.82
+   ]
+  ],
+  "ass": [
+   [
+    "TV Radiodifusão e outras mídias",
+    36.53
+   ],
+   [
+    "Transparência e acesso à informação",
+    30.34
+   ],
+   [
+    "Gestão de Pessoas",
+    17.17
+   ],
+   [
+    "Telecomunicações",
+    5.99
+   ],
+   [
+    "Gestão Pública",
+    3.59
+   ]
+  ],
+  "inst": [
+   [
+    "1ª Instância",
+    26,
+    42.31,
+    46.15,
+    11.54
+   ],
+   [
+    "2ª Instância",
+    9,
+    66.67,
+    33.33,
+    0.0
+   ],
+   [
+    "CGU",
+    6,
+    66.67,
+    33.33,
+    0.0
+   ],
+   [
+    "CMRI",
+    3,
+    100.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "totrec": 44,
+  "no_prazo": 100,
+  "fora": 0
+ },
+ "Todo o período": {
+  "rec": 2550,
+  "resp": 2507,
+  "tempo": 15.4,
+  "solic": 1439,
+  "inicial": 91.06,
+  "recurso": 228,
+  "satisf": 4.4,
+  "aval": 184,
+  "dec": [
+   [
+    "Acesso Concedido",
+    77.1
+   ],
+   [
+    "Acesso Parcialmente Concedido",
+    7.18
+   ],
+   [
+    "Acesso Negado",
+    4.31
+   ],
+   [
+    "Pergunta Duplicada/Repetida",
+    3.55
+   ],
+   [
+    "Órgão não tem competência para responder sobre o assunto",
+    3.07
+   ],
+   [
+    "Informação Inexistente",
+    2.67
+   ],
+   [
+    "Não se trata de solicitação de informação",
+    2.11
+   ]
+  ],
+  "recdec": [
+   [
+    "Deferido",
+    40.0
+   ],
+   [
+    "Indeferido",
+    37.88
+   ],
+   [
+    "Não conhecimento",
+    8.79
+   ],
+   [
+    "Parcialmente deferido",
+    7.88
+   ],
+   [
+    "Perda de objeto",
+    5.15
+   ],
+   [
+    "Perda de objeto parcial",
+    0.3
+   ]
+  ],
+  "ass": [
+   [
+    "Comunicações",
+    21.82
+   ],
+   [
+    "Telecomunicações",
+    13.47
+   ],
+   [
+    "TV Radiodifusão e outras mídias",
+    12.12
+   ],
+   [
+    "Transparência e acesso à informação",
+    10.15
+   ],
+   [
+    "Gestão de Pessoas",
+    8.68
+   ]
+  ],
+  "inst": [
+   [
+    "1ª Instância",
+    228,
+    41.67,
+    52.19,
+    6.14
+   ],
+   [
+    "2ª Instância",
+    60,
+    53.33,
+    31.67,
+    15.0
+   ],
+   [
+    "CGU",
+    32,
+    62.5,
+    25.0,
+    12.5
+   ],
+   [
+    "CMRI",
+    10,
+    70.0,
+    30.0,
+    0.0
+   ]
+  ],
+  "totrec": 330,
+  "no_prazo": 100,
+  "fora": 0
+ }
+}

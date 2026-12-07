@@ -1,0 +1,18 @@
+{
+ "gerado_em": "2026-12-07T11:52:10.960001-03:00",
+ "data_referencia_ouvidoria": "06/12/2026",
+ "data_referencia_lai": "07/12/2026",
+ "fonte": {
+  "resolveu": "powerbi",
+  "lai": "powerbi"
+ },
+ "linhas": {
+  "ouvidoria": 0,
+  "pedidos": 0,
+  "recursos": 0
+ },
+ "secoes_estaticas_da_baseline": [],
+ "avisos": [
+  "Power BI · satisfação: contei 63 respostas, o painel informa 72"
+ ]
+}
