@@ -36,6 +36,12 @@ jobs:
       - name: Testes
         run: python -m pytest -q tests
 
+      - name: Diagnóstico do Power BI (informativo)
+        continue-on-error: true
+        run: python -m extrator.diagnostico
+        env:
+          PYTHONPATH: src
+
       - name: Extrair dados da CGU e gerar o painel
         run: python -m extrator
         env:
