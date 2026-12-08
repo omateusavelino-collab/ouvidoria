@@ -626,42 +626,42 @@
   "fora": 0
  },
  "2026": {
-  "rec": 503,
-  "resp": 460,
-  "tempo": 16.2,
-  "solic": 301,
-  "inicial": 94.83,
+  "rec": 506,
+  "resp": 462,
+  "tempo": 16.1,
+  "solic": 302,
+  "inicial": 94.86,
   "recurso": 26,
   "satisf": 4.58,
   "aval": 31,
   "dec": [
    [
     "Acesso Concedido",
-    74.13
+    74.03
    ],
    [
     "Acesso Parcialmente Concedido",
-    9.35
+    9.31
    ],
    [
     "Acesso Negado",
-    5.0
+    5.19
    ],
    [
     "Não se trata de solicitação de informação",
-    4.57
+    4.55
    ],
    [
     "Informação Inexistente",
-    3.48
+    3.46
    ],
    [
     "Pergunta Duplicada/Repetida",
-    2.39
+    2.38
    ],
    [
     "Órgão não tem competência para responder sobre o assunto",
-    1.09
+    1.08
    ]
   ],
   "recdec": [
@@ -685,19 +685,19 @@
   "ass": [
    [
     "TV Radiodifusão e outras mídias",
-    36.53
+    36.45
    ],
    [
     "Transparência e acesso à informação",
-    30.34
+    30.48
    ],
    [
     "Gestão de Pessoas",
-    17.17
+    17.13
    ],
    [
     "Telecomunicações",
-    5.99
+    5.98
    ],
    [
     "Gestão Pública",
@@ -739,26 +739,26 @@
   "fora": 0
  },
  "Todo o período": {
-  "rec": 2550,
-  "resp": 2507,
+  "rec": 2553,
+  "resp": 2509,
   "tempo": 15.4,
-  "solic": 1439,
-  "inicial": 91.06,
+  "solic": 1440,
+  "inicial": 91.07,
   "recurso": 228,
   "satisf": 4.4,
   "aval": 184,
   "dec": [
    [
     "Acesso Concedido",
-    77.1
+    77.08
    ],
    [
     "Acesso Parcialmente Concedido",
-    7.18
+    7.17
    ],
    [
     "Acesso Negado",
-    4.31
+    4.34
    ],
    [
     "Pergunta Duplicada/Repetida",
@@ -806,19 +806,19 @@
   "ass": [
    [
     "Comunicações",
-    21.82
+    21.8
    ],
    [
     "Telecomunicações",
-    13.47
+    13.46
    ],
    [
     "TV Radiodifusão e outras mídias",
-    12.12
+    12.11
    ],
    [
     "Transparência e acesso à informação",
-    10.15
+    10.2
    ],
    [
     "Gestão de Pessoas",

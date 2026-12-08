@@ -1,18 +1,30 @@
 {
- "gerado_em": "2026-12-07T11:52:10.960001-03:00",
- "data_referencia_ouvidoria": "06/12/2026",
- "data_referencia_lai": "07/12/2026",
+ "gerado_em": "2026-12-08T18:43:18.916241-03:00",
+ "data_referencia_ouvidoria": "30/11/2026",
+ "data_referencia_lai": "08/12/2026",
  "fonte": {
-  "resolveu": "powerbi",
-  "lai": "powerbi"
+  "lai": "powerbi",
+  "resolveu": "dados abertos"
  },
  "linhas": {
-  "ouvidoria": 0,
-  "pedidos": 0,
-  "recursos": 0
+  "ouvidoria": 5655,
+  "pedidos": 2552,
+  "recursos": 332
  },
- "secoes_estaticas_da_baseline": [],
+ "secoes_estaticas_da_baseline": [
+  "pf.escolaridade",
+  "pf.profissao",
+  "pf.total",
+  "pj",
+  "subassuntos"
+ ],
  "avisos": [
-  "Power BI · satisfação: contei 63 respostas, o painel informa 72"
+  "Power BI · resolveu indisponível: consulta ['FatManifestacao::Qtd Manifestações']: {\"DataShapes\": [{\"odata.error\": {\"code\": \"CouldNotResolveSemanticQueryDefinition\", \"source\": \"User\", \"message\": {\"lang\": \"en-US\", \"value\": \"Could not resolve QueryDefinition due to invalid Measure reference 'Qtd Manifestações' in the SourceEntity ''.'",
+  "43 manifestações com situação fora das regras de config.yaml (ouvidoria.situacao). Valores vistos: [('Concluída', 742), ('Cadastrada', 32), ('Encaminhada por Outro Órgão', 7), ('Prorrogada', 4), ('Complementada', 1)]",
+  "a base aberta não traz 'subassunto'; ranking de subassuntos mantido da baseline",
+  "a base aberta não distingue pessoa física/jurídica; total de PF/PJ mantido da baseline",
+  "a base aberta não traz 'escolaridade'; recorte mantido da baseline",
+  "a base aberta não traz 'profissao'; recorte mantido da baseline",
+  "a base aberta não traz o perfil de pessoa jurídica; recorte mantido da baseline"
  ]
 }
