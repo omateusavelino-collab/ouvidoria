@@ -626,11 +626,11 @@
   "fora": 0
  },
  "2026": {
-  "rec": 506,
+  "rec": 513,
   "resp": 462,
   "tempo": 16.1,
-  "solic": 302,
-  "inicial": 94.86,
+  "solic": 304,
+  "inicial": 94.93,
   "recurso": 26,
   "satisf": 4.58,
   "aval": 31,
@@ -685,23 +685,23 @@
   "ass": [
    [
     "TV Radiodifusão e outras mídias",
-    36.45
+    36.88
    ],
    [
     "Transparência e acesso à informação",
-    30.48
+    30.18
    ],
    [
     "Gestão de Pessoas",
-    17.13
+    17.16
    ],
    [
     "Telecomunicações",
-    5.98
+    5.92
    ],
    [
     "Gestão Pública",
-    3.59
+    3.55
    ]
   ],
   "inst": [
@@ -739,11 +739,11 @@
   "fora": 0
  },
  "Todo o período": {
-  "rec": 2553,
+  "rec": 2560,
   "resp": 2509,
   "tempo": 15.4,
-  "solic": 1440,
-  "inicial": 91.07,
+  "solic": 1442,
+  "inicial": 91.09,
   "recurso": 228,
   "satisf": 4.4,
   "aval": 184,
@@ -806,23 +806,23 @@
   "ass": [
    [
     "Comunicações",
-    21.8
+    21.74
    ],
    [
     "Telecomunicações",
-    13.46
+    13.43
    ],
    [
     "TV Radiodifusão e outras mídias",
-    12.11
+    12.3
    ],
    [
     "Transparência e acesso à informação",
-    10.2
+    10.17
    ],
    [
     "Gestão de Pessoas",
-    8.68
+    8.71
    ]
   ],
   "inst": [
