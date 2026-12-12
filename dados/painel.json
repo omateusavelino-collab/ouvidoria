@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-11T00:02:37.208107-03:00",
+ "gerado_em": "2026-12-12T00:02:51.598167-03:00",
  "ano": 2026,
  "ouvidoria": {
   "total": 786,
@@ -1619,10 +1619,10 @@
   "LAI_INICIO": "28/12/2020",
   "LAI_DESDE": "2020",
   "SAT_LAI_NOTA": " · 2020 tem apenas 1 avaliação",
-  "GERADO_EM": "11/12/2026 00:02"
+  "GERADO_EM": "12/12/2026 00:02"
  },
  "meta": {
-  "gerado_em": "2026-12-11T00:02:37.208107-03:00",
+  "gerado_em": "2026-12-12T00:02:51.598167-03:00",
   "data_referencia_ouvidoria": "30/11/2026",
   "data_referencia_lai": "10/12/2026",
   "fonte": {
@@ -1632,7 +1632,7 @@
   "linhas": {
    "ouvidoria": 5655,
    "pedidos": 2561,
-   "recursos": 332
+   "recursos": 333
   },
   "secoes_estaticas_da_baseline": [
    "pf.escolaridade",
