@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-12T00:02:51.598167-03:00",
+ "gerado_em": "2026-12-13T22:34:25.497819-03:00",
  "ano": 2026,
  "ouvidoria": {
   "total": 786,
@@ -1345,42 +1345,42 @@
    "fora": 0
   },
   "2026": {
-   "rec": 514,
-   "resp": 471,
-   "tempo": 16.2,
+   "rec": 515,
+   "resp": 490,
+   "tempo": 16.3,
    "solic": 304,
-   "inicial": 94.94,
-   "recurso": 26,
+   "inicial": 94.76,
+   "recurso": 27,
    "satisf": 4.58,
    "aval": 31,
    "dec": [
     [
      "Acesso Concedido",
-     74.31
+     73.88
     ],
     [
      "Acesso Parcialmente Concedido",
-     9.34
+     10.0
     ],
     [
      "Acesso Negado",
-     5.1
+     4.9
     ],
     [
      "Não se trata de solicitação de informação",
-     4.46
+     4.29
     ],
     [
      "Informação Inexistente",
-     3.4
+     3.47
     ],
     [
      "Pergunta Duplicada/Repetida",
-     2.34
+     2.45
     ],
     [
      "Órgão não tem competência para responder sobre o assunto",
-     1.06
+     1.02
     ]
    ],
    "recdec": [
@@ -1458,42 +1458,42 @@
    "fora": 0
   },
   "Todo o período": {
-   "rec": 2561,
-   "resp": 2518,
-   "tempo": 15.4,
+   "rec": 2562,
+   "resp": 2537,
+   "tempo": 15.5,
    "solic": 1442,
-   "inicial": 91.1,
-   "recurso": 228,
+   "inicial": 91.06,
+   "recurso": 229,
    "satisf": 4.4,
    "aval": 184,
    "dec": [
     [
      "Acesso Concedido",
-     77.12
+     77.02
     ],
     [
      "Acesso Parcialmente Concedido",
-     7.19
+     7.33
     ],
     [
      "Acesso Negado",
-     4.33
+     4.3
     ],
     [
      "Pergunta Duplicada/Repetida",
-     3.53
+     3.55
     ],
     [
      "Órgão não tem competência para responder sobre o assunto",
-     3.06
+     3.04
     ],
     [
      "Informação Inexistente",
-     2.66
+     2.68
     ],
     [
      "Não se trata de solicitação de informação",
-     2.1
+     2.09
     ]
    ],
    "recdec": [
@@ -1614,24 +1614,24 @@
   "MES_FIM_NOME": "novembro",
   "MES_FIM_SIT": "completo",
   "SOMA_MENSAL": "786",
-  "D_LAI": "10/12/2026",
-  "D_LAI_CURTA": "10/12",
+  "D_LAI": "13/12/2026",
+  "D_LAI_CURTA": "13/12",
   "LAI_INICIO": "28/12/2020",
   "LAI_DESDE": "2020",
   "SAT_LAI_NOTA": " · 2020 tem apenas 1 avaliação",
-  "GERADO_EM": "12/12/2026 00:02"
+  "GERADO_EM": "13/12/2026 22:34"
  },
  "meta": {
-  "gerado_em": "2026-12-12T00:02:51.598167-03:00",
+  "gerado_em": "2026-12-13T22:34:25.497819-03:00",
   "data_referencia_ouvidoria": "30/11/2026",
-  "data_referencia_lai": "10/12/2026",
+  "data_referencia_lai": "13/12/2026",
   "fonte": {
    "lai": "powerbi",
    "resolveu": "dados abertos"
   },
   "linhas": {
    "ouvidoria": 5655,
-   "pedidos": 2561,
+   "pedidos": 2562,
    "recursos": 333
   },
   "secoes_estaticas_da_baseline": [
