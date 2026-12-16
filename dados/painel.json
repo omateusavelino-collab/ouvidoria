@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-16T01:40:42.001092-03:00",
+ "gerado_em": "2026-12-16T16:47:29.653030-03:00",
  "ano": 2026,
  "ouvidoria": {
   "total": 786,
@@ -1345,91 +1345,91 @@
    "fora": 0
   },
   "2026": {
-   "rec": 527,
-   "resp": 490,
-   "tempo": 16.3,
-   "solic": 307,
-   "inicial": 94.88,
+   "rec": 529,
+   "resp": 501,
+   "tempo": 16.1,
+   "solic": 308,
+   "inicial": 94.9,
    "recurso": 27,
    "satisf": 4.58,
    "aval": 31,
    "dec": [
     [
      "Acesso Concedido",
-     73.88
+     72.85
     ],
     [
      "Acesso Parcialmente Concedido",
-     10.0
+     9.78
     ],
     [
      "Acesso Negado",
-     4.9
+     4.79
     ],
     [
      "Não se trata de solicitação de informação",
-     4.29
-    ],
-    [
-     "Informação Inexistente",
-     3.47
+     4.19
     ],
     [
      "Pergunta Duplicada/Repetida",
-     2.45
+     3.99
+    ],
+    [
+     "Informação Inexistente",
+     3.39
     ],
     [
      "Órgão não tem competência para responder sobre o assunto",
-     1.02
+     1.0
     ]
    ],
    "recdec": [
     [
      "Deferido",
-     38.64
+     40.0
     ],
     [
      "Indeferido",
-     31.82
+     31.11
     ],
     [
      "Não conhecimento",
-     22.73
+     22.22
     ],
     [
      "Parcialmente deferido",
-     6.82
+     6.67
     ]
    ],
    "ass": [
     [
      "TV Radiodifusão e outras mídias",
-     37.12
+     37.19
     ],
     [
      "Transparência e acesso à informação",
-     30.38
+     30.55
     ],
     [
      "Gestão de Pessoas",
-     16.73
+     16.7
     ],
     [
      "Telecomunicações",
-     5.77
+     5.69
     ],
     [
      "Gestão Pública",
-     3.85
+     3.8
     ]
    ],
    "inst": [
     [
      "1ª Instância",
-     26,
-     42.31,
-     46.15,
-     11.54
+     27,
+     40.74,
+     48.15,
+     11.11
     ],
     [
      "2ª Instância",
@@ -1453,69 +1453,69 @@
      0.0
     ]
    ],
-   "totrec": 44,
+   "totrec": 45,
    "no_prazo": 100,
    "fora": 0
   },
   "Todo o período": {
-   "rec": 2574,
-   "resp": 2537,
-   "tempo": 15.5,
-   "solic": 1445,
-   "inicial": 91.1,
+   "rec": 2576,
+   "resp": 2548,
+   "tempo": 15.4,
+   "solic": 1446,
+   "inicial": 91.11,
    "recurso": 229,
    "satisf": 4.4,
    "aval": 184,
    "dec": [
     [
      "Acesso Concedido",
-     77.02
+     76.81
     ],
     [
      "Acesso Parcialmente Concedido",
-     7.33
+     7.3
     ],
     [
      "Acesso Negado",
-     4.3
+     4.28
     ],
     [
      "Pergunta Duplicada/Repetida",
-     3.55
+     3.85
     ],
     [
      "Órgão não tem competência para responder sobre o assunto",
-     3.04
+     3.02
     ],
     [
      "Informação Inexistente",
-     2.68
+     2.67
     ],
     [
      "Não se trata de solicitação de informação",
-     2.09
+     2.08
     ]
    ],
    "recdec": [
     [
      "Deferido",
-     40.0
+     40.18
     ],
     [
      "Indeferido",
-     37.88
+     37.76
     ],
     [
      "Não conhecimento",
-     8.79
+     8.76
     ],
     [
      "Parcialmente deferido",
-     7.88
+     7.85
     ],
     [
      "Perda de objeto",
-     5.15
+     5.14
     ],
     [
      "Perda de objeto parcial",
@@ -1525,32 +1525,32 @@
    "ass": [
     [
      "Comunicações",
-     21.58
+     21.5
     ],
     [
      "Telecomunicações",
-     13.33
+     13.28
     ],
     [
      "TV Radiodifusão e outras mídias",
-     12.55
+     12.67
     ],
     [
      "Transparência e acesso à informação",
-     10.37
+     10.5
     ],
     [
      "Gestão de Pessoas",
-     8.64
+     8.67
     ]
    ],
    "inst": [
     [
      "1ª Instância",
-     228,
-     41.67,
-     52.19,
-     6.14
+     229,
+     41.48,
+     52.4,
+     6.11
     ],
     [
      "2ª Instância",
@@ -1574,7 +1574,7 @@
      0.0
     ]
    ],
-   "totrec": 330,
+   "totrec": 331,
    "no_prazo": 100,
    "fora": 0
   }
@@ -1614,17 +1614,17 @@
   "MES_FIM_NOME": "novembro",
   "MES_FIM_SIT": "completo",
   "SOMA_MENSAL": "786",
-  "D_LAI": "15/12/2026",
-  "D_LAI_CURTA": "15/12",
+  "D_LAI": "16/12/2026",
+  "D_LAI_CURTA": "16/12",
   "LAI_INICIO": "28/12/2020",
   "LAI_DESDE": "2020",
   "SAT_LAI_NOTA": " · 2020 tem apenas 1 avaliação",
-  "GERADO_EM": "16/12/2026 01:40"
+  "GERADO_EM": "16/12/2026 16:47"
  },
  "meta": {
-  "gerado_em": "2026-12-16T01:40:42.001092-03:00",
+  "gerado_em": "2026-12-16T16:47:29.653030-03:00",
   "data_referencia_ouvidoria": "30/11/2026",
-  "data_referencia_lai": "15/12/2026",
+  "data_referencia_lai": "16/12/2026",
   "fonte": {
    "lai": "powerbi",
    "resolveu": "dados abertos"
