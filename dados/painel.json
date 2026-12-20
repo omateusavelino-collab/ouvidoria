@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-19T12:20:45.279228-03:00",
+ "gerado_em": "2026-12-20T12:32:51.428494-03:00",
  "ano": 2026,
  "ouvidoria": {
   "total": 786,
@@ -1345,11 +1345,11 @@
    "fora": 0
   },
   "2026": {
-   "rec": 535,
+   "rec": 536,
    "resp": 510,
    "tempo": 16.1,
-   "solic": 314,
-   "inicial": 94.95,
+   "solic": 315,
+   "inicial": 94.96,
    "recurso": 27,
    "satisf": 4.58,
    "aval": 31,
@@ -1458,10 +1458,10 @@
    "fora": 0
   },
   "Todo o período": {
-   "rec": 2582,
+   "rec": 2583,
    "resp": 2557,
    "tempo": 15.4,
-   "solic": 1451,
+   "solic": 1452,
    "inicial": 91.13,
    "recurso": 229,
    "satisf": 4.4,
@@ -1614,24 +1614,24 @@
   "MES_FIM_NOME": "novembro",
   "MES_FIM_SIT": "completo",
   "SOMA_MENSAL": "786",
-  "D_LAI": "19/12/2026",
-  "D_LAI_CURTA": "19/12",
+  "D_LAI": "20/12/2026",
+  "D_LAI_CURTA": "20/12",
   "LAI_INICIO": "28/12/2020",
   "LAI_DESDE": "2020",
   "SAT_LAI_NOTA": " · 2020 tem apenas 1 avaliação",
-  "GERADO_EM": "19/12/2026 12:20"
+  "GERADO_EM": "20/12/2026 12:32"
  },
  "meta": {
-  "gerado_em": "2026-12-19T12:20:45.279228-03:00",
+  "gerado_em": "2026-12-20T12:32:51.428494-03:00",
   "data_referencia_ouvidoria": "30/11/2026",
-  "data_referencia_lai": "19/12/2026",
+  "data_referencia_lai": "20/12/2026",
   "fonte": {
    "lai": "powerbi",
    "resolveu": "dados abertos"
   },
   "linhas": {
    "ouvidoria": 5655,
-   "pedidos": 2579,
+   "pedidos": 2583,
    "recursos": 333
   },
   "secoes_estaticas_da_baseline": [
