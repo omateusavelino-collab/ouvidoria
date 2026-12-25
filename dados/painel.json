@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-24T14:01:01.748972-03:00",
+ "gerado_em": "2026-12-25T14:01:33.436494-03:00",
  "ano": 2026,
  "ouvidoria": {
   "total": 786,
@@ -1614,17 +1614,17 @@
   "MES_FIM_NOME": "novembro",
   "MES_FIM_SIT": "completo",
   "SOMA_MENSAL": "786",
-  "D_LAI": "24/12/2026",
-  "D_LAI_CURTA": "24/12",
+  "D_LAI": "25/12/2026",
+  "D_LAI_CURTA": "25/12",
   "LAI_INICIO": "28/12/2020",
   "LAI_DESDE": "2020",
   "SAT_LAI_NOTA": " · 2020 tem apenas 1 avaliação",
-  "GERADO_EM": "24/12/2026 14:01"
+  "GERADO_EM": "25/12/2026 14:01"
  },
  "meta": {
-  "gerado_em": "2026-12-24T14:01:01.748972-03:00",
+  "gerado_em": "2026-12-25T14:01:33.436494-03:00",
   "data_referencia_ouvidoria": "30/11/2026",
-  "data_referencia_lai": "24/12/2026",
+  "data_referencia_lai": "25/12/2026",
   "fonte": {
    "lai": "powerbi",
    "resolveu": "dados abertos"
