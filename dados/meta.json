@@ -1,14 +1,14 @@
 {
- "gerado_em": "2026-12-25T14:01:33.436494-03:00",
+ "gerado_em": "2026-12-27T13:48:26.915085-03:00",
  "data_referencia_ouvidoria": "30/11/2026",
- "data_referencia_lai": "25/12/2026",
+ "data_referencia_lai": "27/12/2026",
  "fonte": {
   "lai": "powerbi",
   "resolveu": "dados abertos"
  },
  "linhas": {
   "ouvidoria": 5655,
-  "pedidos": 2587,
+  "pedidos": 2588,
   "recursos": 333
  },
  "secoes_estaticas_da_baseline": [
