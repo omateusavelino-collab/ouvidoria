@@ -626,11 +626,11 @@
   "fora": 0
  },
  "2026": {
-  "rec": 542,
+  "rec": 544,
   "resp": 517,
   "tempo": 16.0,
-  "solic": 322,
-  "inicial": 95.02,
+  "solic": 323,
+  "inicial": 95.04,
   "recurso": 27,
   "satisf": 4.58,
   "aval": 31,
@@ -739,11 +739,11 @@
   "fora": 0
  },
  "Todo o período": {
-  "rec": 2589,
+  "rec": 2591,
   "resp": 2564,
   "tempo": 15.4,
-  "solic": 1459,
-  "inicial": 91.15,
+  "solic": 1460,
+  "inicial": 91.16,
   "recurso": 229,
   "satisf": 4.4,
   "aval": 184,
