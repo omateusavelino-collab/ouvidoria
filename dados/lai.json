@@ -626,42 +626,42 @@
   "fora": 0
  },
  "2026": {
-  "rec": 544,
-  "resp": 517,
-  "tempo": 16.0,
-  "solic": 323,
-  "inicial": 95.04,
-  "recurso": 27,
+  "rec": 546,
+  "resp": 523,
+  "tempo": 16.1,
+  "solic": 324,
+  "inicial": 94.87,
+  "recurso": 28,
   "satisf": 4.58,
   "aval": 31,
   "dec": [
    [
     "Acesso Concedido",
-    72.15
+    72.08
    ],
    [
     "Acesso Parcialmente Concedido",
-    10.64
+    10.9
    ],
    [
     "Acesso Negado",
-    4.84
+    4.78
    ],
    [
     "Não se trata de solicitação de informação",
-    4.26
+    4.21
    ],
    [
     "Pergunta Duplicada/Repetida",
-    3.87
+    3.82
    ],
    [
     "Informação Inexistente",
-    3.29
+    3.25
    ],
    [
     "Órgão não tem competência para responder sobre o assunto",
-    0.97
+    0.96
    ]
   ],
   "recdec": [
@@ -685,23 +685,23 @@
   "ass": [
    [
     "TV Radiodifusão e outras mídias",
-    36.48
+    36.46
    ],
    [
     "Transparência e acesso à informação",
-    31.3
+    31.31
    ],
    [
     "Gestão de Pessoas",
-    16.48
+    16.39
    ],
    [
     "Telecomunicações",
-    5.93
+    6.08
    ],
    [
     "Gestão Pública",
-    3.7
+    3.68
    ]
   ],
   "inst": [
@@ -739,30 +739,30 @@
   "fora": 0
  },
  "Todo o período": {
-  "rec": 2591,
-  "resp": 2564,
+  "rec": 2593,
+  "resp": 2570,
   "tempo": 15.4,
-  "solic": 1460,
-  "inicial": 91.16,
-  "recurso": 229,
+  "solic": 1461,
+  "inicial": 91.13,
+  "recurso": 230,
   "satisf": 4.4,
   "aval": 184,
   "dec": [
    [
     "Acesso Concedido",
-    76.64
+    76.61
    ],
    [
     "Acesso Parcialmente Concedido",
-    7.49
+    7.55
    ],
    [
     "Acesso Negado",
-    4.29
+    4.28
    ],
    [
     "Pergunta Duplicada/Repetida",
-    3.82
+    3.81
    ],
    [
     "Órgão não tem competência para responder sobre o assunto",
@@ -774,7 +774,7 @@
    ],
    [
     "Não se trata de solicitação de informação",
-    2.11
+    2.1
    ]
   ],
   "recdec": [
@@ -806,23 +806,23 @@
   "ass": [
    [
     "Comunicações",
-    21.35
+    21.31
    ],
    [
     "Telecomunicações",
-    13.29
+    13.33
    ],
    [
     "TV Radiodifusão e outras mídias",
-    12.63
+    12.67
    ],
    [
     "Transparência e acesso à informação",
-    10.87
+    10.9
    ],
    [
     "Gestão de Pessoas",
-    8.66
+    8.65
    ]
   ],
   "inst": [

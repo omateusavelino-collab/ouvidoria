@@ -1,15 +1,15 @@
 {
- "gerado_em": "2026-12-28T17:34:05.106335-03:00",
+ "gerado_em": "2026-12-29T14:41:39.048207-03:00",
  "data_referencia_ouvidoria": "30/11/2026",
- "data_referencia_lai": "28/12/2026",
+ "data_referencia_lai": "29/12/2026",
  "fonte": {
   "lai": "powerbi",
   "resolveu": "dados abertos"
  },
  "linhas": {
   "ouvidoria": 5655,
-  "pedidos": 2591,
-  "recursos": 333
+  "pedidos": 2593,
+  "recursos": 334
  },
  "secoes_estaticas_da_baseline": [
   "pf.escolaridade",

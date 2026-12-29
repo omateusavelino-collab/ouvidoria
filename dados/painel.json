@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-28T17:34:05.106335-03:00",
+ "gerado_em": "2026-12-29T14:41:39.048207-03:00",
  "ano": 2026,
  "ouvidoria": {
   "total": 786,
@@ -1345,42 +1345,42 @@
    "fora": 0
   },
   "2026": {
-   "rec": 544,
-   "resp": 517,
-   "tempo": 16.0,
-   "solic": 323,
-   "inicial": 95.04,
-   "recurso": 27,
+   "rec": 546,
+   "resp": 523,
+   "tempo": 16.1,
+   "solic": 324,
+   "inicial": 94.87,
+   "recurso": 28,
    "satisf": 4.58,
    "aval": 31,
    "dec": [
     [
      "Acesso Concedido",
-     72.15
+     72.08
     ],
     [
      "Acesso Parcialmente Concedido",
-     10.64
+     10.9
     ],
     [
      "Acesso Negado",
-     4.84
+     4.78
     ],
     [
      "Não se trata de solicitação de informação",
-     4.26
+     4.21
     ],
     [
      "Pergunta Duplicada/Repetida",
-     3.87
+     3.82
     ],
     [
      "Informação Inexistente",
-     3.29
+     3.25
     ],
     [
      "Órgão não tem competência para responder sobre o assunto",
-     0.97
+     0.96
     ]
    ],
    "recdec": [
@@ -1404,23 +1404,23 @@
    "ass": [
     [
      "TV Radiodifusão e outras mídias",
-     36.48
+     36.46
     ],
     [
      "Transparência e acesso à informação",
-     31.3
+     31.31
     ],
     [
      "Gestão de Pessoas",
-     16.48
+     16.39
     ],
     [
      "Telecomunicações",
-     5.93
+     6.08
     ],
     [
      "Gestão Pública",
-     3.7
+     3.68
     ]
    ],
    "inst": [
@@ -1458,30 +1458,30 @@
    "fora": 0
   },
   "Todo o período": {
-   "rec": 2591,
-   "resp": 2564,
+   "rec": 2593,
+   "resp": 2570,
    "tempo": 15.4,
-   "solic": 1460,
-   "inicial": 91.16,
-   "recurso": 229,
+   "solic": 1461,
+   "inicial": 91.13,
+   "recurso": 230,
    "satisf": 4.4,
    "aval": 184,
    "dec": [
     [
      "Acesso Concedido",
-     76.64
+     76.61
     ],
     [
      "Acesso Parcialmente Concedido",
-     7.49
+     7.55
     ],
     [
      "Acesso Negado",
-     4.29
+     4.28
     ],
     [
      "Pergunta Duplicada/Repetida",
-     3.82
+     3.81
     ],
     [
      "Órgão não tem competência para responder sobre o assunto",
@@ -1493,7 +1493,7 @@
     ],
     [
      "Não se trata de solicitação de informação",
-     2.11
+     2.1
     ]
    ],
    "recdec": [
@@ -1525,23 +1525,23 @@
    "ass": [
     [
      "Comunicações",
-     21.35
+     21.31
     ],
     [
      "Telecomunicações",
-     13.29
+     13.33
     ],
     [
      "TV Radiodifusão e outras mídias",
-     12.63
+     12.67
     ],
     [
      "Transparência e acesso à informação",
-     10.87
+     10.9
     ],
     [
      "Gestão de Pessoas",
-     8.66
+     8.65
     ]
    ],
    "inst": [
@@ -1614,25 +1614,25 @@
   "MES_FIM_NOME": "novembro",
   "MES_FIM_SIT": "completo",
   "SOMA_MENSAL": "786",
-  "D_LAI": "28/12/2026",
-  "D_LAI_CURTA": "28/12",
+  "D_LAI": "29/12/2026",
+  "D_LAI_CURTA": "29/12",
   "LAI_INICIO": "28/12/2020",
   "LAI_DESDE": "2020",
   "SAT_LAI_NOTA": " · 2020 tem apenas 1 avaliação",
-  "GERADO_EM": "28/12/2026 17:34"
+  "GERADO_EM": "29/12/2026 14:41"
  },
  "meta": {
-  "gerado_em": "2026-12-28T17:34:05.106335-03:00",
+  "gerado_em": "2026-12-29T14:41:39.048207-03:00",
   "data_referencia_ouvidoria": "30/11/2026",
-  "data_referencia_lai": "28/12/2026",
+  "data_referencia_lai": "29/12/2026",
   "fonte": {
    "lai": "powerbi",
    "resolveu": "dados abertos"
   },
   "linhas": {
    "ouvidoria": 5655,
-   "pedidos": 2591,
-   "recursos": 333
+   "pedidos": 2593,
+   "recursos": 334
   },
   "secoes_estaticas_da_baseline": [
    "pf.escolaridade",
