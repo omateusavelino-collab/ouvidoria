@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-30T14:28:00.630809-03:00",
+ "gerado_em": "2026-12-31T14:42:23.518008-03:00",
  "ano": 2026,
  "ouvidoria": {
   "total": 786,
@@ -1345,11 +1345,11 @@
    "fora": 0
   },
   "2026": {
-   "rec": 549,
+   "rec": 552,
    "resp": 525,
    "tempo": 16.1,
-   "solic": 324,
-   "inicial": 94.9,
+   "solic": 326,
+   "inicial": 94.93,
    "recurso": 28,
    "satisf": 4.59,
    "aval": 32,
@@ -1404,23 +1404,23 @@
    "ass": [
     [
      "TV Radiodifusão e outras mídias",
-     36.68
+     37.02
     ],
     [
      "Transparência e acesso à informação",
-     31.02
+     30.85
     ],
     [
      "Gestão de Pessoas",
-     16.42
+     16.33
     ],
     [
      "Telecomunicações",
-     6.02
+     5.99
     ],
     [
      "Gestão Pública",
-     3.83
+     3.81
     ]
    ],
    "inst": [
@@ -1458,11 +1458,11 @@
    "fora": 0
   },
   "Todo o período": {
-   "rec": 2596,
+   "rec": 2599,
    "resp": 2572,
    "tempo": 15.4,
-   "solic": 1461,
-   "inicial": 91.14,
+   "solic": 1462,
+   "inicial": 91.15,
    "recurso": 230,
    "satisf": 4.4,
    "aval": 185,
@@ -1525,23 +1525,23 @@
    "ass": [
     [
      "Comunicações",
-     21.25
+     21.22
     ],
     [
      "Telecomunicações",
-     13.29
+     13.27
     ],
     [
      "TV Radiodifusão e outras mídias",
-     12.8
+     12.94
     ],
     [
      "Transparência e acesso à informação",
-     10.87
+     10.86
     ],
     [
      "Gestão de Pessoas",
-     8.68
+     8.66
     ]
    ],
    "inst": [
@@ -1614,24 +1614,24 @@
   "MES_FIM_NOME": "novembro",
   "MES_FIM_SIT": "completo",
   "SOMA_MENSAL": "786",
-  "D_LAI": "30/12/2026",
-  "D_LAI_CURTA": "30/12",
+  "D_LAI": "31/12/2026",
+  "D_LAI_CURTA": "31/12",
   "LAI_INICIO": "28/12/2020",
   "LAI_DESDE": "2020",
   "SAT_LAI_NOTA": " · 2020 tem apenas 1 avaliação",
-  "GERADO_EM": "30/12/2026 14:28"
+  "GERADO_EM": "31/12/2026 14:42"
  },
  "meta": {
-  "gerado_em": "2026-12-30T14:28:00.630809-03:00",
+  "gerado_em": "2026-12-31T14:42:23.518008-03:00",
   "data_referencia_ouvidoria": "30/11/2026",
-  "data_referencia_lai": "30/12/2026",
+  "data_referencia_lai": "31/12/2026",
   "fonte": {
    "lai": "powerbi",
    "resolveu": "dados abertos"
   },
   "linhas": {
    "ouvidoria": 5655,
-   "pedidos": 2595,
+   "pedidos": 2599,
    "recursos": 334
   },
   "secoes_estaticas_da_baseline": [
